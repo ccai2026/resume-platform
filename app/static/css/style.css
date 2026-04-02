@@ -1,0 +1,1735 @@
+/* 全局样式 */
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary-color: #64748b;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --info-color: #3b82f6;
+    --light-bg: #f8fafc;
+    --border-color: #e2e8f0;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --border-radius-sm: 8px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 16px;
+    --transition-fast: 0.15s;
+    --transition-base: 0.2s;
+    --transition-slow: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--light-bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 标题使用 Space Grotesk，显得现代、专业 */
+h1, h2, h3, h4, h5, h6,
+.font-space-grotesk,
+.hero-title,
+.navbar-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em; /* 标题字间距稍微收紧，更显高级 */
+    font-weight: 600;
+}
+
+/* 导航栏样式 */
+.navbar {
+    background: white !important;
+    box-shadow: var(--shadow-sm);
+    padding: 1rem 0;
+    transition: box-shadow var(--transition-base);
+}
+
+.navbar.scrolled {
+    box-shadow: var(--shadow-md);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--primary-color) !important;
+    transition: color var(--transition-fast);
+}
+
+.navbar-brand:hover {
+    color: var(--primary-hover) !important;
+}
+
+.nav-link {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+    transition: color var(--transition-fast);
+    padding: 0.5rem 1rem !important;
+    border-radius: var(--border-radius-sm);
+}
+
+.nav-link:hover {
+    color: var(--primary-color) !important;
+    background-color: rgba(79, 70, 229, 0.05);
+}
+
+/* 容器样式 */
+.container {
+    max-width: 1200px;
+}
+
+/* 卡片样式 - 现代Bento风格 */
+.card {
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+    background: white;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-header {
+    background: white;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 600;
+    padding: 1.5rem;
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+/* Bento卡片优化 */
+.bento-card {
+    padding: 2rem;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: var(--border-radius-lg);
+    background: white;
+    transition: all var(--transition-base) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bento-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.12);
+    border-color: rgba(79, 70, 229, 0.15);
+}
+
+/* Hover Lift 效果 */
+.hover-lift {
+    transition: transform var(--transition-base) cubic-bezier(0.1, 0.7, 0.1, 1), 
+                box-shadow var(--transition-base);
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.15);
+}
+
+/* 按钮样式 - 现代极简风格 */
+.btn {
+    border-radius: var(--border-radius-sm);
+    padding: 0.625rem 1.25rem;
+    font-weight: 500;
+    transition: all var(--transition-fast) cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    font-family: 'Inter', sans-serif;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 1px 2px 0 rgba(79, 70, 229, 0.15);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px 0 rgba(79, 70, 229, 0.35);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    box-shadow: 0 1px 2px 0 rgba(16, 185, 129, 0.15);
+}
+
+.btn-success:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px 0 rgba(16, 185, 129, 0.35);
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    box-shadow: 0 1px 2px 0 rgba(239, 68, 68, 0.15);
+}
+
+.btn-danger:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px 0 rgba(239, 68, 68, 0.35);
+}
+
+.btn-warning {
+    background-color: var(--warning-color);
+    box-shadow: 0 1px 2px 0 rgba(245, 158, 11, 0.15);
+}
+
+.btn-warning:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px 0 rgba(245, 158, 11, 0.35);
+}
+
+.btn-info {
+    background-color: var(--info-color);
+    box-shadow: 0 1px 2px 0 rgba(59, 130, 246, 0.15);
+}
+
+.btn-info:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px 0 rgba(59, 130, 246, 0.35);
+}
+
+.btn-outline-primary {
+    border: 1.5px solid var(--primary-color);
+    color: var(--primary-color);
+    background: white;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* 圆角按钮 */
+.rounded-pill {
+    border-radius: 50px !important;
+}
+
+/* 表格样式 */
+.table {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.table thead th {
+    background-color: var(--light-bg);
+    color: var(--text-primary);
+    font-weight: 600;
+    border-bottom: 2px solid var(--border-color);
+    padding: 1rem;
+}
+
+.table tbody tr {
+    transition: background-color 0.2s;
+}
+
+.table tbody tr:hover {
+    background-color: var(--light-bg);
+}
+
+.table td {
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+/* 表单样式 */
+.form-control, .form-select {
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.625rem 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    outline: none;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+/* 警告框样式 */
+.alert {
+    border: none;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.alert-success {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.alert-danger {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.alert-warning {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.alert-info {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+/* 首页样式 */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #6366f1 100%);
+    color: white;
+    padding: 4rem 0;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-lg);
+}
+
+.hero-section h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.hero-section p {
+    font-size: 1.125rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+}
+
+/* 功能卡片 */
+.feature-card {
+    text-align: center;
+    padding: 2rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.2s;
+    height: 100%;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+}
+
+.feature-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--light-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 2rem;
+}
+
+.feature-card h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.feature-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* 搜索栏样式 */
+.search-bar {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem;
+}
+
+.search-bar .form-control {
+    border-radius: 8px 0 0 8px;
+}
+
+.search-bar .btn {
+    border-radius: 0 8px 8px 0;
+}
+
+/* 简历详情页 */
+.resume-header {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem;
+}
+
+.resume-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.resume-meta {
+    display: flex;
+    gap: 2rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.resume-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.resume-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+/* 分页样式 */
+.pagination {
+    margin-top: 2rem;
+}
+
+.page-link {
+    border: 2px solid var(--border-color);
+    color: var(--primary-color);
+    border-radius: 8px;
+    margin: 0 0.25rem;
+    padding: 0.5rem 1rem;
+}
+
+.page-link:hover {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.page-item.active .page-link {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* 徽章样式 */
+.badge {
+    padding: 0.375rem 0.75rem;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.badge-success {
+    background-color: var(--success-color);
+}
+
+.badge-secondary {
+    background-color: var(--secondary-color);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 1.75rem;
+    }
+    
+    .hero-section p {
+        font-size: 1rem;
+    }
+    
+    .search-bar {
+        padding: 1rem;
+    }
+    
+    .resume-header {
+        padding: 1.5rem;
+    }
+    
+    .resume-content {
+        padding: 1.5rem;
+    }
+    
+    .table {
+        font-size: 0.875rem;
+    }
+}
+
+/* 简历模板选择器样式 */
+.template-card {
+    padding: 2rem;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+    height: 100%;
+}
+
+.template-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.template-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--light-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+}
+
+.template-card h5 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.template-card p {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+/* 模板按钮 */
+.template-selector-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+}
+
+/* Quill编辑器容器 */
+.editor-container {
+    position: relative;
+}
+
+/* 富文本编辑器增强样式 */
+.ql-container {
+    font-size: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.ql-editor {
+    min-height: 400px;
+    padding: 20px;
+}
+
+.ql-editor h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.ql-editor h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.ql-editor h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.ql-editor ul,
+.ql-editor ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.ql-editor li {
+    margin-bottom: 0.5rem;
+}
+
+.ql-editor p {
+    margin-bottom: 0.75rem;
+    line-height: 1.6;
+}
+
+.ql-editor a {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.ql-editor strong {
+    font-weight: 600;
+}
+
+.ql-editor code {
+    background-color: var(--light-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+}
+
+.ql-editor pre {
+    background-color: var(--light-bg);
+    padding: 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.ql-editor hr {
+    border: none;
+    border-top: 2px solid var(--border-color);
+    margin: 1.5rem 0;
+}
+
+/* 加载动画 */
+.spinner {
+    border: 3px solid var(--border-color);
+    border-top: 3px solid var(--primary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 2rem auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 空状态 */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-secondary);
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.empty-state p {
+    margin-bottom: 1.5rem;
+}
+
+/* 证书和照片显示样式 - 固定2列布局 */
+.certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* 证书内联展示 */
+.certificates-section-inline {
+    margin: 2rem 0;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #667eea;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.certificate-item {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid #e2e8f0;
+}
+
+.certificate-item:hover {
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+    transform: translateY(-2px);
+}
+
+.certificate-item img,
+.certificate-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.certificate-item a {
+    display: block;
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.certificate-item a:hover {
+    color: var(--primary-color);
+}
+
+.certificate-image-link {
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+
+.certificate-image-link:hover .certificate-image {
+    transform: scale(1.05);
+}
+
+.certificate-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(102, 126, 234, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: white;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.certificate-image-link:hover .certificate-overlay {
+    opacity: 1;
+}
+
+.certificate-overlay i {
+    font-size: 2rem;
+}
+
+/* 证书链接样式（PDF等） */
+.certificate-link {
+    display: flex;
+    align-items: center;
+    padding: 1.25rem;
+    text-decoration: none;
+    color: inherit;
+    gap: 1rem;
+}
+
+.certificate-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.pdf-icon {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+}
+
+.certificate-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.certificate-name {
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.certificate-type {
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+.certificate-arrow {
+    color: #94a3b8;
+    font-size: 1.25rem;
+}
+
+/* 简历详情页布局优化 */
+.resume-header {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+}
+
+.resume-header h1 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.resume-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.resume-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.resume-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    line-height: 1.8;
+}
+
+.resume-content h2,
+.resume-content h3 {
+    color: var(--text-primary);
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.resume-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* 附件卡片样式 */
+.bento-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+}
+
+.bento-card h5 {
+    color: var(--text-primary);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* 响应式优化 */
+@media (max-width: 768px) {
+    .resume-meta {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .resume-actions {
+        flex-direction: column;
+    }
+    
+    .resume-actions .btn {
+        width: 100%;
+    }
+}
+
+
+/* ============================================
+   富文本编辑器样式优化
+   ============================================ */
+
+/* Quill编辑器容器 */
+.rich-text-editor {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.rich-text-editor:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* Quill工具栏样式 - 优化布局 */
+.ql-toolbar {
+    background: linear-gradient(to bottom, #ffffff 0%, #f8fafc 100%) !important;
+    border: none !important;
+    border-bottom: 2px solid var(--border-color) !important;
+    padding: 10px 12px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+}
+
+/* 工具栏分组 */
+.ql-formats {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+    margin: 0 !important;
+    padding: 4px 8px !important;
+    background: white !important;
+    border-radius: 6px !important;
+    border: 1px solid #e5e7eb !important;
+}
+
+.ql-formats:hover {
+    border-color: #d1d5db !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* 工具栏按钮 */
+.ql-toolbar button {
+    width: 32px !important;
+    height: 32px !important;
+    margin: 0 !important;
+    padding: 6px !important;
+    border-radius: 4px !important;
+    transition: all 0.2s !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.ql-toolbar button:hover {
+    background: rgba(79, 70, 229, 0.1) !important;
+    transform: translateY(-1px);
+}
+
+.ql-toolbar button.ql-active {
+    background: var(--primary-color) !important;
+    color: white !important;
+    box-shadow: 0 2px 4px rgba(79, 70, 229, 0.3) !important;
+}
+
+/* 撤销/重做按钮特殊样式 */
+.ql-toolbar .ql-undo,
+.ql-toolbar .ql-redo {
+    font-size: 16px !important;
+}
+
+.ql-toolbar .ql-undo i,
+.ql-toolbar .ql-redo i {
+    font-size: 16px !important;
+    line-height: 1 !important;
+}
+
+/* 图标颜色 */
+.ql-toolbar .ql-stroke {
+    stroke: var(--text-secondary) !important;
+    transition: stroke 0.2s !important;
+}
+
+.ql-toolbar .ql-fill {
+    fill: var(--text-secondary) !important;
+    transition: fill 0.2s !important;
+}
+
+.ql-toolbar button:hover .ql-stroke {
+    stroke: var(--primary-color) !important;
+}
+
+.ql-toolbar button:hover .ql-fill {
+    fill: var(--primary-color) !important;
+}
+
+.ql-toolbar button.ql-active .ql-stroke {
+    stroke: white !important;
+}
+
+.ql-toolbar button.ql-active .ql-fill {
+    fill: white !important;
+}
+
+/* Quill编辑区域 */
+.ql-container {
+    border: none !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+}
+
+.ql-editor {
+    min-height: 200px !important;
+    padding: 20px !important;
+    line-height: 1.8 !important;
+    color: var(--text-primary) !important;
+}
+
+.ql-editor.ql-blank::before {
+    color: var(--text-secondary) !important;
+    font-style: normal !important;
+    opacity: 0.6 !important;
+    left: 20px !important;
+}
+
+/* 富文本内容样式 */
+.ql-editor h1 {
+    font-size: 2em !important;
+    font-weight: 700 !important;
+    margin-bottom: 0.5em !important;
+    color: var(--text-primary) !important;
+}
+
+.ql-editor h2 {
+    font-size: 1.5em !important;
+    font-weight: 600 !important;
+    margin-bottom: 0.5em !important;
+    color: var(--text-primary) !important;
+}
+
+.ql-editor h3 {
+    font-size: 1.25em !important;
+    font-weight: 600 !important;
+    margin-bottom: 0.5em !important;
+    color: var(--text-primary) !important;
+}
+
+.ql-editor p {
+    margin-bottom: 1em !important;
+}
+
+.ql-editor ul,
+.ql-editor ol {
+    padding-left: 1.5em !important;
+    margin-bottom: 1em !important;
+}
+
+.ql-editor li {
+    margin-bottom: 0.5em !important;
+}
+
+.ql-editor strong {
+    font-weight: 700 !important;
+}
+
+.ql-editor em {
+    font-style: italic !important;
+}
+
+.ql-editor u {
+    text-decoration: underline !important;
+}
+
+.ql-editor a {
+    color: var(--primary-color) !important;
+    text-decoration: underline !important;
+}
+
+/* 下拉菜单样式优化 */
+.ql-picker {
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+.ql-picker-label {
+    border-radius: 4px !important;
+    padding: 6px 10px !important;
+    min-width: 80px !important;
+    height: 32px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    border: 1px solid transparent !important;
+    transition: all 0.2s !important;
+}
+
+.ql-picker-label:hover {
+    background: rgba(79, 70, 229, 0.1) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.ql-picker.ql-expanded .ql-picker-label {
+    background: var(--primary-color) !important;
+    color: white !important;
+    border-color: var(--primary-color) !important;
+}
+
+.ql-picker.ql-expanded .ql-picker-label .ql-stroke {
+    stroke: white !important;
+}
+
+.ql-picker-options {
+    background: white !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    padding: 8px !important;
+    margin-top: 4px !important;
+    max-height: 300px !important;
+    overflow-y: auto !important;
+}
+
+.ql-picker-item {
+    padding: 8px 12px !important;
+    border-radius: 4px !important;
+    transition: all 0.2s !important;
+    cursor: pointer !important;
+}
+
+.ql-picker-item:hover {
+    background: rgba(79, 70, 229, 0.1) !important;
+    color: var(--primary-color) !important;
+}
+
+.ql-picker-item.ql-selected {
+    background: var(--primary-color) !important;
+    color: white !important;
+    font-weight: 600 !important;
+}
+
+/* 字体选择器 */
+.ql-font .ql-picker-label {
+    min-width: 120px !important;
+}
+
+.ql-font .ql-picker-item[data-value="sans-serif"]::before {
+    content: '无衬线字体' !important;
+    font-family: sans-serif !important;
+}
+
+.ql-font .ql-picker-item[data-value="serif"]::before {
+    content: '衬线字体' !important;
+    font-family: serif !important;
+}
+
+.ql-font .ql-picker-item[data-value="monospace"]::before {
+    content: '等宽字体' !important;
+    font-family: monospace !important;
+}
+
+.ql-font .ql-picker-item[data-value="microsoft-yahei"]::before {
+    content: '微软雅黑' !important;
+    font-family: 'Microsoft YaHei', sans-serif !important;
+}
+
+.ql-font .ql-picker-item[data-value="simsun"]::before {
+    content: '宋体' !important;
+    font-family: SimSun, serif !important;
+}
+
+.ql-font .ql-picker-item[data-value="simhei"]::before {
+    content: '黑体' !important;
+    font-family: SimHei, sans-serif !important;
+}
+
+/* 字号选择器 */
+.ql-size .ql-picker-label {
+    min-width: 90px !important;
+}
+
+/* 标题选择器 */
+.ql-header .ql-picker-label {
+    min-width: 100px !important;
+}
+
+/* 对齐按钮 */
+.ql-align .ql-picker-label {
+    width: 32px !important;
+    min-width: 32px !important;
+}
+
+/* 颜色选择器样式 */
+.ql-color-picker .ql-picker-label,
+.ql-background .ql-picker-label {
+    width: 32px !important;
+    min-width: 32px !important;
+    padding: 6px !important;
+}
+
+.ql-color-picker .ql-picker-options,
+.ql-background .ql-picker-options {
+    width: 200px !important;
+    padding: 12px !important;
+}
+
+.ql-color-picker .ql-picker-item,
+.ql-background .ql-picker-item {
+    width: 24px !important;
+    height: 24px !important;
+    padding: 0 !important;
+    margin: 2px !important;
+    border: 2px solid transparent !important;
+}
+
+.ql-color-picker .ql-picker-item:hover,
+.ql-background .ql-picker-item:hover {
+    border-color: var(--primary-color) !important;
+    transform: scale(1.1) !important;
+}
+
+/* 深色模式适配 */
+[data-theme="dark"] .rich-text-editor {
+    background: var(--card-bg);
+}
+
+[data-theme="dark"] .ql-toolbar {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+    border-bottom-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .ql-formats {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .ql-editor {
+    color: var(--text-primary) !important;
+    background: var(--card-bg) !important;
+}
+
+[data-theme="dark"] .ql-editor.ql-blank::before {
+    color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .ql-toolbar .ql-stroke {
+    stroke: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .ql-toolbar .ql-fill {
+    fill: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .ql-picker-options {
+    background: var(--card-bg) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* 响应式优化 */
+@media (max-width: 768px) {
+    .ql-toolbar {
+        padding: 8px !important;
+        gap: 2px !important;
+    }
+    
+    .ql-formats {
+        padding: 2px 4px !important;
+        margin: 2px 0 !important;
+    }
+    
+    .ql-toolbar button {
+        width: 28px !important;
+        height: 28px !important;
+        padding: 4px !important;
+    }
+    
+    .ql-picker-label {
+        min-width: 60px !important;
+        height: 28px !important;
+        padding: 4px 8px !important;
+        font-size: 13px !important;
+    }
+    
+    .ql-editor {
+        min-height: 150px !important;
+        padding: 12px !important;
+        font-size: 14px !important;
+    }
+}
+
+/* 工具栏分隔线 */
+.ql-formats + .ql-formats {
+    margin-left: 4px !important;
+}
+
+/* 滚动条美化 */
+.ql-picker-options::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ql-picker-options::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.ql-picker-options::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+}
+
+.ql-picker-options::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+
+/* ============================================
+   培训精彩瞬间模块样式
+   ============================================ */
+
+/* 上传区域 */
+.training-upload-area {
+    padding: 20px;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border-radius: 12px;
+    border: 2px dashed var(--border-color);
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.training-upload-area:hover {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+}
+
+.btn-upload-training {
+    padding: 10px 24px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.btn-upload-training:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+/* 照片网格布局 - 固定2列布局 */
+.training-moments-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+/* 照片卡片 */
+.training-photo-card,
+.training-photo-item {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid #e2e8f0;
+}
+
+.training-photo-card:hover,
+.training-photo-item:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+/* 照片容器 */
+.training-photo-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 75%; /* 4:3 宽高比 */
+    overflow: hidden;
+    background: #f8fafc;
+}
+
+.training-photo-img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.training-photo-card:hover .training-photo-img,
+.training-photo-item:hover .training-photo-img {
+    transform: scale(1.05);
+}
+
+.training-photo-desc {
+    padding: 1rem;
+    margin: 0;
+    font-size: 0.9rem;
+    color: #64748b;
+    text-align: center;
+}
+
+/* 照片遮罩层 */
+.training-photo-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.training-photo-card:hover .training-photo-overlay {
+    opacity: 1;
+}
+
+.training-photo-overlay .btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 18px;
+    transition: all 0.2s;
+}
+
+.training-photo-overlay .btn:hover {
+    transform: scale(1.1);
+}
+
+/* 照片描述 */
+.training-photo-description {
+    padding: 12px;
+    background: white;
+}
+
+.training-photo-description textarea {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    resize: none;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.training-photo-description textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    outline: none;
+}
+
+/* 照片查看模态框 */
+.training-photo-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.training-photo-modal-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    animation: zoomIn 0.3s;
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.training-photo-modal-content img {
+    max-width: 100%;
+    max-height: 85vh;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.training-photo-modal-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.2s;
+    color: #333;
+}
+
+.training-photo-modal-close:hover {
+    background: var(--danger-color);
+    color: white;
+    transform: rotate(90deg);
+}
+
+.training-photo-modal-desc {
+    color: white;
+    text-align: center;
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* 空状态 */
+.training-moments-grid + div[id^="empty-state-"] {
+    padding: 60px 20px;
+}
+
+/* 深色模式适配 */
+[data-theme="dark"] .training-photo-card {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .training-photo-description {
+    background: var(--card-bg);
+}
+
+[data-theme="dark"] .training-upload-area {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+}
+
+/* 响应式设计 - 移动端单列 */
+@media (max-width: 768px) {
+    .certificates-grid,
+    .training-moments-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .certificate-image,
+    .training-photo-img {
+        height: auto;
+        max-height: 300px;
+    }
+    
+    .training-photo-overlay .btn {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+    
+    .training-photo-modal-content {
+        max-width: 95vw;
+    }
+}
+
+@media (max-width: 480px) {
+    .certificates-grid,
+    .training-moments-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+}
+
+
+/* ============================================
+   培训精彩瞬间预览样式
+   ============================================ */
+
+.training-moments-preview {
+    margin: 20px 0;
+}
+
+.training-photo-preview-card {
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s;
+}
+
+.training-photo-preview-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.training-photo-preview-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.training-photo-preview-card p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* 深色模式 */
+[data-theme="dark"] .training-photo-preview-card {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+
+/* ==================== 现代化工具类 ==================== */
+
+/* 优雅的悬浮效果 */
+.hover-lift {
+    transition: transform var(--transition-base) cubic-bezier(0.1, 0.7, 0.1, 1), 
+                box-shadow var(--transition-base);
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.15);
+}
+
+/* 现代Bento网格 */
+.bento-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.bento-item {
+    padding: 2rem;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: var(--border-radius-lg);
+    background: white;
+    transition: all var(--transition-base) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bento-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.12);
+    border-color: rgba(79, 70, 229, 0.15);
+}
+
+/* 徽章样式 */
+.badge {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    padding: 0.375rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.875rem;
+}
+
+/* 图标包装器 */
+.icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--border-radius-sm);
+    background: rgba(79, 70, 229, 0.1);
+    color: var(--primary-color);
+    transition: all var(--transition-fast);
+}
+
+.icon-wrapper:hover {
+    background: rgba(79, 70, 229, 0.15);
+    transform: scale(1.05);
+}
+
+/* 最大宽度容器 */
+.max-w-2xl {
+    max-width: 42rem;
+}
+
+.max-w-4xl {
+    max-width: 56rem;
+}
+
+/* 文本渐变 */
+.text-gradient {
+    background: linear-gradient(to right, var(--primary-color), var(--primary-hover));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 玻璃态效果（克制使用） */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 响应式间距 */
+@media (max-width: 768px) {
+    .bento-grid {
+        gap: 1rem;
+    }
+    
+    .bento-item {
+        padding: 1.5rem;
+    }
+    
+    .card-body {
+        padding: 1.5rem;
+    }
+}
+
+/* 可访问性：尊重用户的动画偏好 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* 打印样式优化 */
+@media print {
+    .navbar,
+    .btn,
+    footer {
+        display: none !important;
+    }
+    
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+}

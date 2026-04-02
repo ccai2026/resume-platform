@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}测试Toast{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>测试Toast和Loading</h1>
+    
+    <div class="mt-4">
+        <button class="btn btn-success" onclick="testToast()">测试Toast</button>
+        <button class="btn btn-primary" onclick="testLoading()">测试Loading</button>
+        <button class="btn btn-warning" onclick="testShare()">测试分享功能</button>
+    </div>
+    
+    <div class="mt-4">
+        <h3>控制台输出：</h3>
+        <pre id="console-output" style="background: #f5f5f5; padding: 15px; border-radius: 5px; max-height: 400px; overflow-y: auto;"></pre>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const output = document.getElementById('console-output');
+
+function log(message) {
+    output.textContent += message + '\n';
+    console.log(message);
+}
+
+function testToast() {
+    log('=== 测试Toast ===');
+    log('typeof toast: ' + typeof toast);
+    log('typeof window.toast: ' + typeof window.toast);
+    
+    if (typeof toast !== 'undefined') {
+        toast.success('这是成功消息');
+        toast.info('这是信息消息', 5000);
+        toast.warning('这是警告消息');
+        toast.error('这是错误消息');
+        log('✅ Toast测试完成');
+    } else {
+        log('❌ toast未定义');
+        alert('Toast未定义！');
+    }
+}
+
+function testLoading() {
+    log('=== 测试Loading ===');
+    log('typeof loading: ' + typeof loading);
+    log('typeof window.loading: ' + typeof window.loading);
+    
+    if (typeof loading !== 'undefined') {
+        loading.show('测试加载中...');
+        log('✅ Loading已显示');
+        
+        setTimeout(() => {
+            loading.hide();
+            log('✅ Loading已隐藏');
+        }, 2000);
+    } else {
+        log('❌ loading未定义');
+        alert('Loading未定义！');
+    }
+}
+
+function testShare() {
+    log('=== 测试分享功能 ===');
+    
+    if (typeof loading !== 'undefined') {
+        loading.show('正在生成分享链接...');
+    }
+    
+    fetch('/resumes/1/generate-share')
+        .then(response => {
+            log('响应状态: ' + response.status);
+            return response.json();
+        })
+        .then(data => {
+            log('响应数据: ' + JSON.stringify(data));
+            
+            if (typeof loading !== 'undefined') {
+                loading.hide();
+            }
+            
+            if (data.success) {
+                const shareUrl = data.share_url;
+                log('✅ 分享链接: ' + shareUrl);
+                
+                if (typeof toast !== 'undefined') {
+                    toast.success('分享链接已生成！');
+                    setTimeout(() => {
+                        toast.info(shareUrl, 8000);
+                    }, 500);
+                } else {
+                    alert('分享链接: ' + shareUrl);
+                }
+            } else {
+                log('❌ 生成失败: ' + data.message);
+                if (typeof toast !== 'undefined') {
+                    toast.error('生成失败: ' + data.message);
+                } else {
+                    alert('生成失败: ' + data.message);
+                }
+            }
+        })
+        .catch(error => {
+            log('❌ 请求失败: ' + error.message);
+            
+            if (typeof loading !== 'undefined') {
+                loading.hide();
+            }
+            
+            if (typeof toast !== 'undefined') {
+                toast.error('请求失败');
+            } else {
+                alert('请求失败: ' + error.message);
+            }
+        });
+}
+
+// 页面加载时检查
+window.addEventListener('load', function() {
+    log('=== 页面加载完成 ===');
+    log('typeof toast: ' + typeof toast);
+    log('typeof loading: ' + typeof loading);
+    log('typeof window.toast: ' + typeof window.toast);
+    log('typeof window.loading: ' + typeof window.loading);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,293 @@
+/* 打印样式 - 用于浏览器打印和PDF导出 */
+@media print {
+    /* 隐藏不需要打印的元素 */
+    nav,
+    .navbar,
+    .btn,
+    .btn-group,
+    .sticky-top,
+    .resume-actions,
+    footer.resume-footer-modern,
+    .alert,
+    .search-bar,
+    .pagination,
+    .certificate-overlay-modern,
+    .training-photo-overlay {
+        display: none !important;
+    }
+    
+    /* 页面设置 */
+    * {
+        box-sizing: border-box;
+    }
+    
+    html {
+        width: 100% !important;
+        height: auto !important;
+    }
+    
+    body {
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+        color: black !important;
+        font-size: 11pt !important;
+        line-height: 1.6 !important;
+    }
+    
+    /* 容器重置 - 关键修复！*/
+    .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 10mm !important;
+        margin: 0 !important;
+    }
+    
+    /* 简历内容容器 - 关键修复！*/
+    .resume-content-modern {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 10mm !important;
+        background: white !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+    }
+    
+    /* 简历头部 */
+    .resume-header-modern {
+        display: block !important;
+        width: 100% !important;
+        padding-bottom: 10px !important;
+        border-bottom: 1px solid #ccc !important;
+        margin-bottom: 15px !important;
+        page-break-after: avoid;
+        overflow: visible !important;
+    }
+    
+    .resume-header-modern .d-flex {
+        display: block !important;
+        width: 100% !important;
+    }
+    
+    .resume-header-modern .flex-grow-1 {
+        width: 100% !important;
+        padding-right: 100px !important;
+    }
+    
+    .resume-header-modern h1 {
+        background: none !important;
+        -webkit-background-clip: unset !important;
+        -webkit-text-fill-color: unset !important;
+        color: #000 !important;
+        font-size: 20pt !important;
+        font-weight: 700 !important;
+        margin-bottom: 8px !important;
+        page-break-after: avoid;
+    }
+    
+    .resume-photo-modern {
+        float: right !important;
+        margin-left: 10px !important;
+        margin-bottom: 10px !important;
+    }
+    
+    .resume-photo-modern img {
+        width: 70px !important;
+        height: 90px !important;
+        object-fit: cover !important;
+    }
+    
+    .resume-meta {
+        display: block !important;
+        font-size: 9pt !important;
+        color: #666 !important;
+        clear: none !important;
+    }
+    
+    /* 简历正文 - 关键修复！*/
+    .resume-body-modern {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+    }
+    
+    /* Section */
+    .resume-section {
+        display: block !important;
+        width: 100% !important;
+        margin-bottom: 15px !important;
+        page-break-inside: avoid;
+        overflow: visible !important;
+    }
+    
+    .section-title-modern {
+        color: #4f46e5 !important;
+        font-size: 14pt !important;
+        font-weight: 700 !important;
+        margin-bottom: 10px !important;
+        padding-bottom: 5px !important;
+        border-bottom: 2px solid #4f46e5 !important;
+        display: block !important;
+        page-break-after: avoid;
+    }
+    
+    /* 模块内容 - 关键修复！*/
+    .module-content {
+        display: block !important;
+        width: 100% !important;
+        font-size: 10pt !important;
+        line-height: 1.5 !important;
+        color: #000 !important;
+        white-space: pre-wrap !important;
+        word-wrap: break-word !important;
+        overflow: visible !important;
+    }
+    
+    .module-content h1,
+    .module-content h2,
+    .module-content h3 {
+        page-break-after: avoid;
+        margin-top: 10px;
+        margin-bottom: 6px;
+        color: #000 !important;
+    }
+    
+    .module-content p {
+        margin-bottom: 6px;
+    }
+    
+    /* 证书和培训照片网格 */
+    .certificates-grid-modern,
+    .training-moments-grid-modern {
+        display: block !important;
+        width: 100% !important;
+        margin: 10px 0 !important;
+        page-break-inside: avoid;
+        overflow: visible !important;
+    }
+    
+    .certificate-item-modern,
+    .training-photo-item-modern {
+        display: inline-block !important;
+        width: 48% !important;
+        margin: 0 1% 8px 0 !important;
+        vertical-align: top !important;
+        background: white !important;
+        border: 1px solid #ddd !important;
+        border-radius: 4px !important;
+        overflow: hidden !important;
+        page-break-inside: avoid;
+    }
+    
+    .certificate-image-modern,
+    .training-photo-img-modern {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 100px !important;
+        object-fit: cover !important;
+        display: block !important;
+    }
+    
+    .training-photo-desc-modern {
+        padding: 6px !important;
+        font-size: 8pt !important;
+        color: #666 !important;
+        text-align: center !important;
+    }
+    
+    /* 证书链接 */
+    .certificate-link-modern {
+        display: flex !important;
+        align-items: center !important;
+        padding: 8px !important;
+        text-decoration: none !important;
+        color: inherit !important;
+    }
+    
+    .certificate-icon-modern {
+        width: 28px !important;
+        height: 28px !important;
+        flex-shrink: 0 !important;
+        margin-right: 6px !important;
+    }
+    
+    .certificate-name-modern {
+        font-size: 9pt !important;
+        font-weight: 600 !important;
+    }
+    
+    .certificate-type-modern {
+        font-size: 8pt !important;
+        color: #666 !important;
+    }
+    
+    /* 图片优化 */
+    img {
+        max-width: 100% !important;
+        height: auto !important;
+        page-break-inside: avoid;
+    }
+    
+    /* 链接 */
+    a {
+        color: inherit !important;
+        text-decoration: none !important;
+    }
+    
+    a[href]:after {
+        content: none !important;
+    }
+    
+    /* 页边距设置 */
+    @page {
+        margin: 10mm;
+        size: A4 portrait;
+    }
+    
+    /* 避免孤行和寡行 */
+    p, h1, h2, h3, h4, h5, h6 {
+        orphans: 2;
+        widows: 2;
+    }
+    
+    /* 避免标题后分页 */
+    h1, h2, h3, h4, h5, h6 {
+        page-break-after: avoid;
+    }
+    
+    /* 强制移除所有可能导致宽度问题的样式 */
+    * {
+        max-width: none !important;
+    }
+    
+    .container,
+    .resume-content-modern,
+    .resume-body-modern,
+    .resume-section,
+    .module-content {
+        overflow: visible !important;
+        max-width: 100% !important;
+    }
+}
+
+/* 图片高清渲染优化 */
+img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: high-quality;
+}
+
+.certificate-image-modern,
+.training-photo-img-modern,
+.resume-photo-modern img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: high-quality;
+    -ms-interpolation-mode: bicubic;
+}

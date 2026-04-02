@@ -1,0 +1,843 @@
+{% extends "base.html" %}
+
+{% block title %}编辑简历{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4 mb-5">
+    <form method="POST" action="{{ url_for('resumes.edit', id=resume.id) }}" enctype="multipart/form-data" id="resumeForm">
+        {{ form.hidden_tag() }}
+        
+        <!-- 顶部工具栏 -->
+        <div class="row mb-4 fade-in-up">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="hero-title" style="font-size: 2rem; margin-bottom: 0.5rem;">
+                            <i class="bi bi-pencil"></i> 编辑简历
+                        </h1>
+                        <p style="color: var(--text-secondary);">使用结构化编辑器优化您的简历</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-modern btn-outline-modern" id="templateBtn">
+                            <i class="bi bi-file-earmark-text"></i> 内容模板
+                        </button>
+                        <button type="button" class="btn btn-modern btn-outline-modern" id="previewBtn">
+                            <i class="bi bi-eye"></i> 预览
+                        </button>
+                        <button type="submit" class="btn btn-modern btn-primary-modern">
+                            <i class="bi bi-check-circle"></i> 保存简历
+                        </button>
+                        <a href="{{ url_for('resumes.detail', id=resume.id) }}" class="btn btn-modern btn-outline-modern">
+                            <i class="bi bi-x-circle"></i> 取消
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- 左侧：编辑区 -->
+            <div class="col-lg-8 fade-in-up" style="animation-delay: 0.1s">
+                <div class="bento-card mb-4">
+                    <!-- 基本信息 -->
+                    <div class="mb-4">
+                        <label class="form-label" style="font-weight: 600; color: var(--text-primary);">
+                            <i class="bi bi-file-text"></i> 简历标题
+                        </label>
+                        {{ form.title(class="form-control form-control-modern", placeholder="例如：高级前端工程师简历") }}
+                        {% if form.title.errors %}
+                        <div class="text-danger mt-2">
+                            {% for error in form.title.errors %}{{ error }}{% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="form-check">
+                            {{ form.is_public(class="form-check-input") }}
+                            <label class="form-check-label" for="{{ form.is_public.id }}">
+                                <i class="bi bi-globe"></i> 公开简历（可生成分享链接）
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 文件上传区 -->
+                    <div class="row mb-4">
+                        <!-- 职业照上传 -->
+                        <div class="col-md-6">
+                            <div class="upload-section">
+                                <h6><i class="bi bi-person-circle"></i> 职业照片</h6>
+                                
+                                <!-- 已上传照片预览（显示在最上方） -->
+                                {% if resume.photo_path %}
+                                <div class="photo-preview-card" id="photo_preview_card">
+                                    <div class="photo-preview-wrapper">
+                                        <img src="{{ url_for('static', filename=resume.photo_path) }}" alt="职业照" class="photo-preview-img">
+                                        <button type="button" class="photo-delete-btn" onclick="window.fileUploadManager.clearPhoto('photo_upload', 'photo_preview')" title="删除照片">
+                                            <i class="bi bi-x-lg"></i>
+                                        </button>
+                                    </div>
+                                    <div class="photo-preview-info">
+                                        <i class="bi bi-check-circle-fill text-success"></i>
+                                        <span>已上传照片</span>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                
+                                <!-- 新上传照片的预览区域（显示在已上传照片下方） -->
+                                <div id="photo_preview"></div>
+                                
+                                <!-- 上传区域（始终在最下方） -->
+                                <div class="upload-area" id="photo_upload_area">
+                                    <input type="file" id="photo_upload" name="photo" accept="image/jpeg,image/png,image/jpg">
+                                    <div class="upload-icon">
+                                        <i class="bi bi-cloud-upload"></i>
+                                    </div>
+                                    <div class="upload-text">点击或拖拽上传照片</div>
+                                    <div class="upload-hint">支持 JPG、PNG 格式，最大 10MB</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 证书上传 -->
+                        <div class="col-md-6">
+                            <div class="upload-section">
+                                <h6><i class="bi bi-award"></i> 证书文件</h6>
+                                
+                                <!-- 已上传证书列表（显示在最上方） -->
+                                {% if resume.certificates %}
+                                {% set cert_list = resume.certificates|from_json %}
+                                <div class="cert-list-preview" id="cert_list_preview">
+                                    {% for cert in cert_list %}
+                                    <div class="cert-card" data-cert-path="{{ cert }}">
+                                        {% if cert.lower().endswith(('.jpg', '.jpeg', '.png', '.gif')) %}
+                                        <div class="cert-thumbnail">
+                                            <img src="{{ url_for('static', filename=cert) }}" alt="证书">
+                                        </div>
+                                        {% else %}
+                                        <div class="cert-thumbnail cert-thumbnail-pdf">
+                                            <i class="bi bi-file-pdf"></i>
+                                        </div>
+                                        {% endif %}
+                                        <div class="cert-card-info">
+                                            <div class="cert-name">{{ cert.split('/')[-1].split('_', 1)[-1] if '_' in cert.split('/')[-1] else cert.split('/')[-1] }}</div>
+                                            <div class="cert-meta">
+                                                <i class="bi bi-check-circle-fill text-success"></i>
+                                                <span>已上传</span>
+                                            </div>
+                                        </div>
+                                        <button type="button" class="cert-delete-btn" onclick="deleteCertificate(this, '{{ cert }}')" title="删除证书">
+                                            <i class="bi bi-x-lg"></i>
+                                        </button>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                
+                                <!-- 新上传证书的预览区域（显示在已上传证书下方） -->
+                                <div class="cert-list" id="cert_list"></div>
+                                
+                                <!-- 上传区域（始终在最下方） -->
+                                <div class="upload-area" id="cert_upload_area">
+                                    <input type="file" id="cert_upload" name="certificates" accept="image/*,application/pdf" multiple>
+                                    <div class="upload-icon">
+                                        <i class="bi bi-file-earmark-arrow-up"></i>
+                                    </div>
+                                    <div class="upload-text">点击或拖拽上传证书</div>
+                                    <div class="upload-hint">支持 JPG、PNG、PDF 格式，最大 10MB，可多选</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 结构化编辑器容器 -->
+                <div class="bento-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 style="margin: 0; color: var(--text-primary);">
+                            <i class="bi bi-layout-text-window-reverse"></i> 简历内容
+                        </h5>
+                        <button type="button" class="btn btn-sm btn-modern btn-primary-modern" id="addModuleBtn">
+                            <i class="bi bi-plus-circle"></i> 添加模块
+                        </button>
+                    </div>
+                    
+                    <div id="structured-editor-container"></div>
+                    
+                    <!-- 隐藏字段用于提交 -->
+                    <input type="hidden" name="structured_data" id="structured_data">
+                    <input type="hidden" name="template" id="template_field" value="{{ resume.template or 'professional' }}">
+                    <!-- 培训照片上传（隐藏） -->
+                    <input type="file" name="training_photos" id="training_photos" multiple accept="image/*" style="display: none;">
+                    {{ form.content(style="display:none;") }}
+                </div>
+                
+                <!-- 模板选择器 -->
+                <div class="bento-card mt-4" style="background: white !important;">
+                    <h5 style="margin-bottom: 1.5rem; color: var(--text-primary);">
+                        <i class="bi bi-palette"></i> 选择简历模板
+                    </h5>
+                    <div class="template-selector">
+                        <div class="template-option template-professional {% if not resume.template or resume.template == 'professional' %}active{% endif %}" 
+                             onclick="selectTemplate('professional')" style="background: white;">
+                            <div class="template-preview">商务</div>
+                            <div class="template-name">经典商务</div>
+                            <div class="template-description">紫色渐变，专业大气，适合传统行业</div>
+                        </div>
+                        
+                        <div class="template-option template-modern {% if resume.template == 'modern' %}active{% endif %}" 
+                             onclick="selectTemplate('modern')" style="background: white;">
+                            <div class="template-preview">简约</div>
+                            <div class="template-name">现代简约</div>
+                            <div class="template-description">蓝绿色调，简洁清爽，适合科技互联网</div>
+                        </div>
+                        
+                        <div class="template-option template-creative {% if resume.template == 'creative' %}active{% endif %}" 
+                             onclick="selectTemplate('creative')" style="background: white;">
+                            <div class="template-preview">创意</div>
+                            <div class="template-name">创意设计</div>
+                            <div class="template-description">橙红色调，活力创新，适合设计创意</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：工具栏 -->
+            <div class="col-lg-4 fade-in-up" style="animation-delay: 0.2s">
+                <!-- 字数统计 -->
+                <div class="bento-card mb-4">
+                    <h6 style="color: var(--text-primary); margin-bottom: 1rem;">
+                        <i class="bi bi-bar-chart"></i> 字数统计
+                    </h6>
+                    <div id="word-count-container"></div>
+                </div>
+
+                <!-- 快捷操作 -->
+                <div class="bento-card">
+                    <h6 style="color: var(--text-primary); margin-bottom: 1rem;">
+                        <i class="bi bi-lightning"></i> 快捷操作
+                    </h6>
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-modern btn-outline-modern" id="saveBtn">
+                            <i class="bi bi-save"></i> 保存草稿
+                        </button>
+                        <button type="button" class="btn btn-modern btn-outline-modern" onclick="window.open('{{ url_for('resumes.detail', id=resume.id) }}', '_blank')">
+                            <i class="bi bi-eye"></i> 查看详情
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- 模块选择模态框 -->
+<div class="modal fade" id="moduleModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="background: var(--card-bg); border: 1px solid var(--border-color);">
+            <div class="modal-header" style="border-bottom: 1px solid var(--border-color);">
+                <h5 class="modal-title" style="color: var(--text-primary);">选择模块类型</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-grid gap-2" id="moduleTypeList"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 模板选择模态框 -->
+<div class="modal fade" id="templateModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" style="background: var(--card-bg); border: 1px solid var(--border-color);">
+            <div class="modal-header" style="border-bottom: 1px solid var(--border-color);">
+                <h5 class="modal-title" style="color: var(--text-primary);">内容模板</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="templateCategories"></div>
+                <div id="templateList" class="row g-3 mt-3"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/structured-editor.js') }}?v=20"></script>
+<script>
+// 等待DOM加载完成
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 开始初始化编辑器...');
+    
+    // 检查必要的元素是否存在
+    const container = document.getElementById('structured-editor-container');
+    const wordCountContainer = document.getElementById('word-count-container');
+    
+    if (!container) {
+        console.error('❌ 找不到编辑器容器');
+        return;
+    }
+    
+    // 初始化结构化编辑器
+    const editor = new StructuredEditor('structured-editor-container', 'word-count-container');
+    window.editorInstance = editor; // 全局引用，供按钮调用
+    console.log('✅ 编辑器实例已创建');
+
+    // 加载现有数据
+    {% if resume.structured_data %}
+    try {
+        const existingData = {{ resume.structured_data|safe }};
+        console.log('📥 Edit页面 - 原始structured_data:', existingData);
+        console.log('📥 Edit页面 - 数据类型:', typeof existingData);
+        console.log('📥 Edit页面 - 模块数量:', existingData.modules ? existingData.modules.length : 0);
+        
+        if (existingData.modules) {
+            existingData.modules.forEach((m, i) => {
+                console.log(`📥 Edit页面 - 模块 ${i + 1}:`, {
+                    type: m.type,
+                    title: m.title,
+                    hasPhotos: !!m.photos,
+                    photoCount: m.photos ? m.photos.length : 0
+                });
+                if (m.type === 'training_moments' && m.photos) {
+                    console.log(`  📸 照片详情:`, m.photos);
+                }
+            });
+        }
+        
+        editor.loadData(existingData);
+        console.log('✅ 已加载结构化数据');
+    } catch (e) {
+        console.error('❌ 加载结构化数据失败:', e);
+        // 如果没有结构化数据，尝试从content加载
+        const content = {{ form.content.data|tojson }};
+        if (content && content.trim()) {
+            editor.addModule({
+                type: 'self_evaluation',
+                title: '简历内容',
+                content: content
+            });
+        }
+    }
+    {% else %}
+    // 如果没有结构化数据，从content加载
+    const content = {{ form.content.data|tojson }};
+    if (content && content.trim()) {
+        editor.addModule({
+            type: 'self_evaluation',
+            title: '简历内容',
+            content: content
+        });
+    }
+    {% endif %}
+
+    // 初始化文件上传
+    const fileUploadManager = new FileUploadManager();
+    window.fileUploadManager = fileUploadManager; // 设置为全局变量
+    fileUploadManager.initPhotoUpload('photo_upload', 'photo_preview');
+    fileUploadManager.initCertUpload('cert_upload', 'cert_list');
+    fileUploadManager.addDeleteButtonToExistingCerts('cert_list'); // 为已有证书添加删除按钮
+    console.log('✅ 文件上传管理器已初始化');
+    
+    // 全局删除证书函数（用于已上传证书卡片）
+    window.deleteCertificate = function(button, certPath) {
+        const card = button.closest('.cert-card');
+        const fileName = card.querySelector('.cert-name').textContent;
+        
+        if (!confirm(`确定要删除证书 "${fileName}" 吗？`)) {
+            return;
+        }
+        
+        // 创建隐藏字段标记要删除的证书
+        let deleteInput = document.getElementById('delete_certificates');
+        if (!deleteInput) {
+            deleteInput = document.createElement('input');
+            deleteInput.type = 'hidden';
+            deleteInput.id = 'delete_certificates';
+            deleteInput.name = 'delete_certificates';
+            deleteInput.value = '';
+            document.getElementById('resumeForm').appendChild(deleteInput);
+        }
+        
+        // 添加到删除列表
+        const currentValue = deleteInput.value;
+        deleteInput.value = currentValue ? currentValue + ',' + certPath : certPath;
+        
+        // 移除卡片
+        card.remove();
+        
+        // 检查是否还有证书
+        const previewContainer = document.getElementById('cert_list_preview');
+        if (previewContainer && previewContainer.children.length === 0) {
+            previewContainer.remove();
+        }
+        
+        if (typeof toast !== 'undefined') {
+            toast.success('证书已删除');
+        }
+        
+        console.log('✅ 证书已标记删除:', certPath);
+    };
+
+    // 表单提交时同步数据
+    const form = document.getElementById('resumeForm');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            console.log('📤 表单提交开始');
+            
+            const structuredData = editor.getData();
+            
+            // 检查数据大小
+            const jsonString = JSON.stringify(structuredData);
+            console.log('📊 JSON字符串长度:', jsonString.length, 'bytes');
+            console.log('📊 JSON字符串大小:', (jsonString.length / 1024).toFixed(2), 'KB');
+            
+            // 检查培训精彩瞬间数据（不打印完整数据，避免控制台卡顿）
+            const trainingModules = structuredData.modules.filter(m => m.type === 'training_moments');
+            if (trainingModules.length > 0) {
+                console.log('📸 培训精彩瞬间模块数量:', trainingModules.length);
+                trainingModules.forEach((m, i) => {
+                    console.log(`  模块 ${i + 1}:`, {
+                        title: m.title,
+                        type: m.type,
+                        photoCount: m.photos ? m.photos.length : 0
+                    });
+                    if (m.photos && m.photos.length > 0) {
+                        m.photos.forEach((p, j) => {
+                            console.log(`    照片 ${j + 1}:`, {
+                                filename: p.filename,
+                                description: p.description,
+                                hasUrl: !!p.url
+                            });
+                        });
+                    }
+                });
+            }
+            
+            // 检查是否超过限制（通常服务器限制为1MB或更小）
+            if (jsonString.length > 500000) {  // 500KB
+                console.warn('⚠️ 数据过大，可能导致提交失败');
+            }
+            
+            document.getElementById('structured_data').value = jsonString;
+            
+            // 同时更新content字段（向后兼容）
+            const contentHtml = editor.generateHTML();
+            const contentField = document.querySelector('textarea[name="content"]');
+            if (contentField) {
+                contentField.value = contentHtml;
+                console.log('📄 Content字段大小:', (contentHtml.length / 1024).toFixed(2), 'KB');
+            }
+            
+            // 检查培训照片文件
+            const trainingInput = document.getElementById('training_photos');
+            if (trainingInput && trainingInput.files.length > 0) {
+                console.log('📸 培训照片文件数量:', trainingInput.files.length);
+                for (let i = 0; i < trainingInput.files.length; i++) {
+                    console.log(`  - 文件 ${i + 1}:`, trainingInput.files[i].name, (trainingInput.files[i].size / 1024).toFixed(2), 'KB');
+                }
+            }
+            
+            console.log('✅ 表单数据已同步');
+        });
+    }
+
+    // 添加模块按钮
+    const addModuleBtn = document.getElementById('addModuleBtn');
+    if (addModuleBtn) {
+        addModuleBtn.addEventListener('click', function() {
+            console.log('🔘 点击添加模块按钮');
+            const modal = new bootstrap.Modal(document.getElementById('moduleModal'));
+            
+            const moduleTypes = [
+                { type: 'basic_info', icon: 'person', name: '基本信息' },
+                { type: 'education', icon: 'mortarboard', name: '教育背景' },
+                { type: 'work_experience', icon: 'briefcase', name: '工作经历' },
+                { type: 'project_experience', icon: 'folder', name: '项目经验' },
+                { type: 'skills', icon: 'star', name: '技能特长' },
+                { type: 'self_evaluation', icon: 'chat-left-text', name: '自我评价' },
+                { type: 'training_moments', icon: 'camera', name: '培训精彩瞬间' }
+            ];
+            
+            const listHtml = moduleTypes.map(type => `
+                <button type="button" class="btn btn-outline-primary text-start w-100 mb-2" 
+                        onclick="window.editorInstance.addModule({type: '${type.type}'}); bootstrap.Modal.getInstance(document.getElementById('moduleModal')).hide();">
+                    <i class="bi bi-${type.icon}"></i> ${type.name}
+                </button>
+            `).join('');
+            
+            document.getElementById('moduleTypeList').innerHTML = listHtml;
+            modal.show();
+        });
+        console.log('✅ 添加模块按钮已绑定');
+    }
+
+    // 模板按钮
+    const templateBtn = document.getElementById('templateBtn');
+    if (templateBtn) {
+        templateBtn.addEventListener('click', function() {
+            console.log('🔘 点击模板按钮');
+            const modal = new bootstrap.Modal(document.getElementById('templateModal'));
+            editor.showTemplateModal();
+            modal.show();
+        });
+        console.log('✅ 模板按钮已绑定');
+    }
+
+    // 预览按钮
+    const previewBtn = document.getElementById('previewBtn');
+    if (previewBtn) {
+        previewBtn.addEventListener('click', function() {
+            console.log('🔘 点击预览按钮');
+            const html = editor.generatePreviewHTML();  // 使用预览专用方法
+            const title = document.querySelector('input[name="title"]').value || '简历预览';
+            
+            // 获取照片信息
+            const photoInput = document.getElementById('photo_upload');
+            const photoPreview = document.getElementById('photo_preview');
+            let photoHtml = '';
+            
+            // 获取证书信息
+            const certInput = document.getElementById('cert_upload');
+            const certList = document.getElementById('cert_list');
+            let certificates = [];
+            
+            console.log('📋 检查证书input:', certInput);
+            console.log('📋 证书文件数量:', certInput ? certInput.files.length : 0);
+            
+            // 首先处理已有的证书（从服务器端数据）
+            {% if resume.certificates %}
+            try {
+                const existingCerts = {{ resume.certificates|from_json|tojson }};
+                console.log('📋 从服务器获取到', existingCerts.length, '个已有证书');
+                
+                existingCerts.forEach((certPath, index) => {
+                    const certName = certPath.split('/').pop();
+                    const certUrl = '{{ url_for("static", filename="") }}' + certPath;
+                    
+                    console.log(`  已有证书 ${index + 1}:`, certName, certUrl);
+                    
+                    // 判断文件类型
+                    const isImage = certName.match(/\.(jpg|jpeg|png|gif)$/i);
+                    const isPdf = certName.match(/\.pdf$/i);
+                    
+                    certificates.push({
+                        name: certName,
+                        url: certUrl,
+                        type: isImage ? 'image/jpeg' : (isPdf ? 'application/pdf' : 'unknown'),
+                        isExisting: true
+                    });
+                });
+            } catch (e) {
+                console.error('❌ 解析已有证书失败:', e);
+            }
+            {% endif %}
+            
+            // 然后处理新上传的证书文件
+            if (certInput && certInput.files && certInput.files.length > 0) {
+                console.log('📋 预览中包含', certInput.files.length, '个新证书文件');
+                let filesProcessed = 0;
+                const totalFiles = certInput.files.length;
+                
+                for (let i = 0; i < certInput.files.length; i++) {
+                    const file = certInput.files[i];
+                    console.log(`  处理新证书 ${i + 1}:`, file.name, file.type);
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        console.log(`  ✅ 新证书 ${i + 1} 读取完成:`, file.name);
+                        certificates.push({
+                            name: file.name,
+                            url: e.target.result,
+                            type: file.type,
+                            isExisting: false
+                        });
+                        filesProcessed++;
+                        console.log(`  进度: ${filesProcessed}/${totalFiles}`);
+                        
+                        // 所有文件都处理完后，显示预览
+                        if (filesProcessed === totalFiles) {
+                            console.log('✅ 所有新证书处理完成');
+                            processPhotoAndShow();
+                        }
+                    };
+                    
+                    reader.onerror = function(e) {
+                        console.error('❌ 读取证书失败:', file.name, e);
+                        filesProcessed++;
+                        if (filesProcessed === totalFiles) {
+                            processPhotoAndShow();
+                        }
+                    };
+                    
+                    reader.readAsDataURL(file);
+                }
+            } else {
+                console.log('⚠️ 没有新证书文件，直接处理照片');
+                // 没有新证书，直接处理照片
+                processPhotoAndShow();
+            }
+            
+            function processPhotoAndShow() {
+                console.log('📸 开始处理照片，总证书数量:', certificates.length);
+                
+                // 检查是否有新上传的照片
+                if (photoInput && photoInput.files && photoInput.files[0]) {
+                    console.log('📸 读取新上传的照片');
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        console.log('✅ 照片读取完成，显示预览窗口');
+                        console.log('证书列表:', certificates);
+                        showPreviewWindow(title, html, e.target.result, certificates);
+                    };
+                    reader.readAsDataURL(photoInput.files[0]);
+                } else {
+                    // 检查是否有现有照片
+                    if (photoPreview) {
+                        const existingPhoto = photoPreview.querySelector('img');
+                        if (existingPhoto) {
+                            photoHtml = existingPhoto.src;
+                            console.log('📸 使用现有照片');
+                        }
+                    }
+                    console.log('✅ 显示预览窗口，总证书数量:', certificates.length);
+                    console.log('证书列表:', certificates);
+                    showPreviewWindow(title, html, photoHtml, certificates);
+                }
+            }
+        });
+        console.log('✅ 预览按钮已绑定');
+    }
+    
+    // 预览窗口函数
+    function showPreviewWindow(title, content, photoUrl, certificates) {
+        console.log('🪟 显示预览窗口');
+        console.log('  - 标题:', title);
+        console.log('  - 照片URL:', photoUrl ? '有' : '无');
+        console.log('  - 证书数量:', certificates ? certificates.length : 0);
+        console.log('  - 证书详情:', certificates);
+        
+        const previewWindow = window.open('', '_blank');
+        
+        if (!previewWindow) {
+            alert('无法打开预览窗口，请检查浏览器弹窗设置');
+            return;
+        }
+        
+        let photoSection = '';
+        if (photoUrl) {
+            photoSection = `
+                <div class="col-md-12 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-person-circle"></i> 职业照片
+                            </h5>
+                            <div class="text-center">
+                                <img src="${photoUrl}" alt="职业照" class="img-fluid rounded shadow-sm" style="max-width: 100%; max-height: 300px; object-fit: cover;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        let certSection = '';
+        if (certificates && certificates.length > 0) {
+            console.log('✅ 生成证书HTML，共', certificates.length, '个证书');
+            let certItems = certificates.map((cert, index) => {
+                console.log(`  证书 ${index + 1}:`, cert.name, cert.type);
+                if (cert.type.startsWith('image/')) {
+                    return `
+                        <div class="col-md-6 mb-3">
+                            <div class="card">
+                                <img src="${cert.url}" class="card-img-top" alt="${cert.name}" style="max-height: 400px; object-fit: contain;">
+                                <div class="card-body">
+                                    <p class="card-text text-center"><small class="text-muted">${cert.name}</small></p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="col-md-12 mb-2">
+                            <div class="alert alert-info">
+                                <i class="bi bi-file-earmark-pdf"></i> ${cert.name}
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+            
+            certSection = `
+                <div class="col-md-12 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-award"></i> 证书文件 (${certificates.length})
+                            </h5>
+                            <div class="row">
+                                ${certItems}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            console.log('✅ 证书HTML生成完成');
+        } else {
+            console.log('⚠️ 没有证书，不生成证书区域');
+        }
+        
+        previewWindow.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <meta charset="UTF-8">
+                <title>${title}</title>
+                <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+                <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+                <style>
+                    body { padding: 2rem; background: #f5f5f5; }
+                    .preview-container { max-width: 1200px; margin: 0 auto; }
+                    .content-card { background: white; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 8px; }
+                    h3 { color: #333; margin-top: 1.5rem; }
+                    .card { border: 1px solid #e0e0e0; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 1rem; }
+                    .card-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; }
+                    @media print {
+                        body { background: white; padding: 0; }
+                        .no-print { display: none; }
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="preview-container">
+                    <div class="d-flex justify-content-between align-items-center mb-4 no-print">
+                        <h1>${title}</h1>
+                        <button class="btn btn-primary" onclick="window.print()">
+                            <i class="bi bi-printer"></i> 打印
+                        </button>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 mb-4">
+                            <div class="content-card">
+                                ${content}
+                            </div>
+                        </div>
+                        ${photoSection}
+                        ${certSection}
+                    </div>
+                </div>
+            </body>
+            </html>
+        `);
+        
+        console.log('✅ 预览窗口HTML已写入');
+    }
+
+    // 保存草稿按钮
+    const saveBtn = document.getElementById('saveBtn');
+    if (saveBtn) {
+        saveBtn.addEventListener('click', function() {
+            console.log('🔘 点击保存按钮');
+            const structuredData = editor.getData();
+            
+            // 使用自动保存API
+            fetch('{{ url_for("resumes.autosave", id=resume.id) }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    title: document.querySelector('input[name="title"]').value,
+                    content: editor.generateHTML(),
+                    structured_data: structuredData,
+                    is_public: document.querySelector('input[name="is_public"]').checked
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('草稿已保存');
+                } else {
+                    alert('保存失败: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('保存失败:', error);
+                alert('保存失败，请稍后重试');
+            });
+        });
+        console.log('✅ 保存按钮已绑定');
+    }
+
+    // 快捷键支持
+    document.addEventListener('keydown', function(e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+            e.preventDefault();
+            if (saveBtn) saveBtn.click();
+        }
+    });
+
+    console.log('✅✅✅ 编辑页面初始化完成！');
+});
+
+// 模板选择函数
+function selectTemplate(templateName) {
+    console.log('🎨 选择模板:', templateName);
+    
+    // 更新隐藏字段
+    const templateField = document.getElementById('template_field');
+    if (templateField) {
+        templateField.value = templateName;
+        console.log('✅ 模板字段已更新:', templateField.value);
+    } else {
+        console.error('❌ 找不到template_field元素');
+    }
+    
+    // 更新UI
+    const allOptions = document.querySelectorAll('.template-option');
+    console.log('📋 找到', allOptions.length, '个模板选项');
+    
+    allOptions.forEach(option => {
+        option.classList.remove('active');
+        console.log('  移除active:', option.className);
+    });
+    
+    const selectedOption = document.querySelector(`.template-${templateName}`);
+    if (selectedOption) {
+        selectedOption.classList.add('active');
+        console.log('✅ 已激活模板:', selectedOption.className);
+    } else {
+        console.error('❌ 找不到模板选项:', `.template-${templateName}`);
+    }
+    
+    // 显示提示
+    const templateNames = {
+        'professional': '经典商务',
+        'modern': '现代简约',
+        'creative': '创意设计'
+    };
+    
+    console.log(`✅ 已选择模板: ${templateNames[templateName]}`);
+    
+    // 显示用户反馈
+    const feedback = document.createElement('div');
+    feedback.style.cssText = 'position: fixed; top: 20px; right: 20px; background: #10b981; color: white; padding: 12px 20px; border-radius: 8px; z-index: 9999; box-shadow: 0 4px 12px rgba(0,0,0,0.15);';
+    feedback.textContent = `✓ 已选择 ${templateNames[templateName]} 模板`;
+    document.body.appendChild(feedback);
+    
+    setTimeout(() => {
+        feedback.style.transition = 'opacity 0.3s';
+        feedback.style.opacity = '0';
+        setTimeout(() => feedback.remove(), 300);
+    }, 2000);
+    
+    // 更新预览窗口（如果存在）
+    if (window.structuredEditor) {
+        window.structuredEditor.updatePreview();
+        console.log('✅ 预览已更新');
+    }
+}
+</script>
+{% endblock %}

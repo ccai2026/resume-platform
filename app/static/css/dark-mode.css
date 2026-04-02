@@ -1,0 +1,383 @@
+/* 深色模式样式 */
+
+/* 深色模式变量 */
+[data-theme="dark"] {
+    --primary-color: #6366f1;
+    --primary-hover: #818cf8;
+    --secondary-color: #94a3b8;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --info-color: #3b82f6;
+    
+    /* 深色背景 */
+    --light-bg: #1a1a1a;
+    --dark-bg: #0f0f0f;
+    --card-bg: #2d2d2d;
+    --hover-bg: #3a3a3a;
+    
+    /* 边框和分隔线 */
+    --border-color: #404040;
+    
+    /* 文字颜色 */
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    --text-muted: #808080;
+    
+    /* 阴影 */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+/* 深色模式全局样式 */
+[data-theme="dark"] body {
+    background-color: var(--light-bg);
+    color: var(--text-primary);
+}
+
+/* 导航栏 */
+[data-theme="dark"] .navbar {
+    background-color: var(--card-bg) !important;
+    border-bottom: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .navbar-brand {
+    color: var(--primary-color) !important;
+}
+
+[data-theme="dark"] .nav-link {
+    color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .nav-link:hover {
+    color: var(--primary-color) !important;
+}
+
+/* 卡片 */
+[data-theme="dark"] .card {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .card-header {
+    background-color: var(--card-bg);
+    border-bottom-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .card:hover {
+    background-color: var(--hover-bg);
+}
+
+/* 表格 */
+[data-theme="dark"] .table {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .table thead th {
+    background-color: var(--hover-bg);
+    color: var(--text-primary);
+    border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .table tbody tr {
+    border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .table tbody tr:hover {
+    background-color: var(--hover-bg);
+}
+
+[data-theme="dark"] .table td {
+    border-color: var(--border-color);
+}
+
+/* 表单 */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background-color: var(--hover-bg);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+    background-color: var(--hover-bg);
+    border-color: var(--primary-color);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .form-control::placeholder {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .form-label {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .form-text {
+    color: var(--text-secondary);
+}
+
+/* 按钮 */
+[data-theme="dark"] .btn-outline-primary {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background-color: transparent;
+}
+
+[data-theme="dark"] .btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+[data-theme="dark"] .btn-outline-secondary {
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+    background-color: transparent;
+}
+
+[data-theme="dark"] .btn-outline-secondary:hover {
+    background-color: var(--hover-bg);
+    color: var(--text-primary);
+}
+
+/* 警告框 */
+[data-theme="dark"] .alert-success {
+    background-color: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+[data-theme="dark"] .alert-danger {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+[data-theme="dark"] .alert-warning {
+    background-color: rgba(245, 158, 11, 0.2);
+    color: #fcd34d;
+    border-color: rgba(245, 158, 11, 0.3);
+}
+
+[data-theme="dark"] .alert-info {
+    background-color: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+/* 英雄区域 */
+[data-theme="dark"] .hero-section {
+    background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+}
+
+/* 功能卡片 */
+[data-theme="dark"] .feature-card {
+    background-color: var(--card-bg);
+}
+
+[data-theme="dark"] .feature-icon {
+    background-color: var(--hover-bg);
+}
+
+[data-theme="dark"] .feature-card p {
+    color: var(--text-secondary);
+}
+
+/* 搜索栏 */
+[data-theme="dark"] .search-bar {
+    background-color: var(--card-bg);
+}
+
+/* 简历详情 */
+[data-theme="dark"] .resume-header {
+    background-color: var(--card-bg);
+}
+
+[data-theme="dark"] .resume-meta {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .resume-content {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+}
+
+/* 徽章 */
+[data-theme="dark"] .badge-secondary {
+    background-color: var(--hover-bg);
+    color: var(--text-primary);
+}
+
+/* 分页 */
+[data-theme="dark"] .page-link {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .page-link:hover {
+    background-color: var(--hover-bg);
+    border-color: var(--primary-color);
+}
+
+[data-theme="dark"] .page-item.active .page-link {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+[data-theme="dark"] .page-item.disabled .page-link {
+    background-color: var(--card-bg);
+    color: var(--text-muted);
+}
+
+/* 空状态 */
+[data-theme="dark"] .empty-state {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .empty-state h3 {
+    color: var(--text-primary);
+}
+
+/* 页脚 */
+[data-theme="dark"] footer {
+    background-color: var(--card-bg) !important;
+    border-top: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] footer .text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* Quill编辑器深色模式 */
+[data-theme="dark"] .ql-toolbar {
+    background-color: var(--hover-bg);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .ql-container {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .ql-editor {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .ql-editor.ql-blank::before {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .ql-stroke {
+    stroke: var(--text-primary);
+}
+
+[data-theme="dark"] .ql-fill {
+    fill: var(--text-primary);
+}
+
+[data-theme="dark"] .ql-picker-label {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .ql-picker-options {
+    background-color: var(--hover-bg);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .ql-picker-item {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .ql-picker-item:hover {
+    background-color: var(--card-bg);
+}
+
+/* 主题切换按钮 */
+#themeToggle {
+    border: none;
+    background: transparent;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#themeToggle:hover {
+    transform: scale(1.1);
+}
+
+#themeIcon {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+/* 主题切换动画 */
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.card,
+.navbar,
+.table,
+.form-control,
+.btn {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* 滚动条深色模式 */
+[data-theme="dark"] ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+    background: var(--card-bg);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: var(--hover-bg);
+    border-radius: 5px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background: var(--border-color);
+}
+
+/* 模态框深色模式 */
+[data-theme="dark"] .modal-content {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .modal-header {
+    border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .modal-footer {
+    border-top-color: var(--border-color);
+}
+
+/* 下拉菜单深色模式 */
+[data-theme="dark"] .dropdown-menu {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .dropdown-item {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+    background-color: var(--hover-bg);
+}
+
+/* 输入组深色模式 */
+[data-theme="dark"] .input-group-text {
+    background-color: var(--hover-bg);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}

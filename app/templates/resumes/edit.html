@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}编辑简历{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="mb-0"><i class="bi bi-pencil"></i> 编辑简历</h2>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('resumes.edit', id=resume.id) }}" id="resumeForm">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="mb-4">
+                        {{ form.title.label(class="form-label") }}
+                        {{ form.title(class="form-control" + (" is-invalid" if form.title.errors else "")) }}
+                        {% if form.title.errors %}
+                        <div class="invalid-feedback">
+                            {% for error in form.title.errors %}{{ error }}{% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">简历内容</label>
+                        <!-- 富文本编辑器容器 -->
+                        <div id="editor" style="height: 400px;"></div>
+                        <!-- 隐藏的textarea用于提交表单 -->
+                        {{ form.content(style="display:none;") }}
+                        {% if form.content.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.content.errors %}{{ error }}{% endfor %}
+                        </div>
+                        {% endif %}
+                        <small class="form-text text-muted mt-2 d-block">
+                            <i class="bi bi-info-circle"></i> 支持富文本格式：粗体、斜体、列表、链接等
+                        </small>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="form-check">
+                            {{ form.is_public(class="form-check-input") }}
+                            {{ form.is_public.label(class="form-check-label") }}
+                        </div>
+                        <small class="form-text text-muted">
+                            <i class="bi bi-info-circle"></i> 公开的简历可以生成分享链接供他人查看
+                        </small>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        {{ form.submit(class="btn btn-primary") }}
+                        <a href="{{ url_for('resumes.detail', id=resume.id) }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle"></i> 取消
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// 初始化Quill编辑器
+const quill = new Quill('#editor', {
+    theme: 'snow',
+    modules: {
+        toolbar: [
+            [{ 'header': [1, 2, 3, false] }],
+            ['bold', 'italic', 'underline', 'strike'],
+            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+            [{ 'indent': '-1'}, { 'indent': '+1' }],
+            ['link'],
+            [{ 'align': [] }],
+            ['clean']
+        ]
+    }
+});
+
+// 加载现有内容
+const existingContent = document.querySelector('textarea[name="content"]').value;
+if (existingContent) {
+    quill.root.innerHTML = existingContent;
+}
+
+// 初始化自动保存
+const autoSave = new ResumeAutoSave({{ resume.id }}, quill);
+
+// 表单提交时将编辑器内容同步到隐藏的textarea
+document.getElementById('resumeForm').addEventListener('submit', function(e) {
+    const content = document.querySelector('textarea[name="content"]');
+    content.value = quill.root.innerHTML;
+    
+    // 标记为已保存，避免离开提示
+    autoSave.hasUnsavedChanges = false;
+});
+
+// 显示快捷键提示
+toast.info('提示：按 Ctrl+S (Mac: Cmd+S) 可快速保存', 5000);
+</script>
+{% endblock %}

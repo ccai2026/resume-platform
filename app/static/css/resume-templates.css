@@ -1,0 +1,406 @@
+/**
+ * 简历模板样式
+ * 包含3套专业模板：经典商务、现代简约、创意设计
+ */
+
+/* ============================================
+   CSS变量定义
+   ============================================ */
+
+:root {
+    /* 经典商务 */
+    --professional-primary: #667eea;
+    --professional-secondary: #764ba2;
+    --professional-bg: rgba(102, 126, 234, 0.05);
+    
+    /* 现代简约 */
+    --modern-primary: #06b6d4;
+    --modern-secondary: #0891b2;
+    --modern-bg: rgba(6, 182, 212, 0.05);
+    
+    /* 创意设计 */
+    --creative-primary: #f97316;
+    --creative-secondary: #ea580c;
+    --creative-bg: rgba(249, 115, 22, 0.05);
+    
+    /* 通用文字颜色 */
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+}
+
+/* ============================================
+   模板1: 经典商务 (Professional)
+   特点: 紫色渐变、专业大气、适合传统行业
+   ============================================ */
+
+.resume-template-professional .resume-professional-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 3rem;
+}
+
+.resume-template-professional .resume-professional-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.resume-template-professional .professional-divider {
+    height: 2px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #667eea 100%);
+}
+
+.resume-template-professional .resume-professional-content {
+    background: var(--professional-bg);
+}
+
+.resume-template-professional .resume-professional-content h1,
+.resume-template-professional .resume-professional-content h2,
+.resume-template-professional .resume-professional-content h3 {
+    color: #667eea;
+    font-weight: 700;
+}
+
+.resume-template-professional .section-title {
+    color: #667eea;
+}
+
+.resume-template-professional .certificate-professional-card:hover {
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+}
+
+.resume-template-professional .certificates-professional-section {
+    background: var(--professional-bg);
+}
+
+/* ============================================
+   模板2: 现代简约 (Modern)
+   特点: 蓝绿色调、简洁清爽、适合科技互联网
+   ============================================ */
+
+.resume-template-modern .resume-professional-header {
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    color: white;
+    padding: 3rem;
+}
+
+.resume-template-modern .resume-professional-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+}
+
+.resume-template-modern .professional-divider {
+    height: 3px;
+    background: linear-gradient(90deg, #06b6d4 0%, #0891b2 100%);
+}
+
+.resume-template-modern .resume-professional-content {
+    padding: 3rem;
+    line-height: 1.8;
+    color: #0f172a;
+    background: var(--modern-bg);
+}
+
+.resume-template-modern .resume-professional-content h1,
+.resume-template-modern .resume-professional-content h2,
+.resume-template-modern .resume-professional-content h3 {
+    color: #0891b2;
+    font-weight: 600;
+    border-left: 4px solid #06b6d4;
+    padding-left: 1rem;
+}
+
+.resume-template-modern .section-title {
+    color: #0891b2;
+    border-left: 4px solid #06b6d4;
+    padding-left: 1rem;
+}
+
+.resume-template-modern .certificate-professional-card {
+    border-radius: 12px;
+    border: 2px solid #e0f2fe;
+}
+
+.resume-template-modern .certificate-professional-card:hover {
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.2);
+    border-color: #06b6d4;
+}
+
+.resume-template-modern .certificate-overlay {
+    background: rgba(6, 182, 212, 0.9);
+}
+
+.resume-template-modern .certificates-professional-section {
+    background: var(--modern-bg);
+}
+
+/* ============================================
+   模板3: 创意设计 (Creative)
+   特点: 橙红色调、活力创新、适合设计创意行业
+   ============================================ */
+
+.resume-template-creative .resume-professional-header {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    color: white;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.resume-template-creative .resume-professional-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+.resume-template-creative .resume-professional-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.resume-template-creative .professional-divider {
+    height: 4px;
+    background: linear-gradient(90deg, #f97316 0%, #ea580c 50%, #f97316 100%);
+}
+
+.resume-template-creative .resume-professional-content {
+    padding: 3rem;
+    line-height: 1.9;
+    color: #1e293b;
+    background: var(--creative-bg);
+}
+
+.resume-template-creative .resume-professional-content h1,
+.resume-template-creative .resume-professional-content h2,
+.resume-template-creative .resume-professional-content h3 {
+    color: #ea580c;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.resume-template-creative .resume-professional-content h1::after,
+.resume-template-creative .resume-professional-content h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #f97316 0%, #ea580c 100%);
+}
+
+.resume-template-creative .section-title {
+    color: #ea580c;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.resume-template-creative .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #f97316 0%, #ea580c 100%);
+}
+
+.resume-template-creative .certificate-professional-card {
+    border-radius: 16px;
+    border: 2px solid #fed7aa;
+    transition: all 0.3s ease;
+}
+
+.resume-template-creative .certificate-professional-card:hover {
+    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.25);
+    border-color: #f97316;
+    transform: translateY(-4px);
+}
+
+.resume-template-creative .certificate-overlay {
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.9) 0%, rgba(234, 88, 12, 0.9) 100%);
+}
+
+.resume-template-creative .certificates-professional-section {
+    background: var(--creative-bg);
+}
+
+/* ============================================
+   模板选择器样式
+   ============================================ */
+
+/* 确保模板选择器容器不受bento-card影响 */
+.bento-card .template-selector,
+.card .template-selector {
+    display: flex !important;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    background: transparent !important;
+    backdrop-filter: none !important;
+}
+
+.template-selector {
+    display: flex !important;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.template-option {
+    flex: 1;
+    min-width: 200px;
+    padding: 1.5rem !important;
+    border: 2px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    text-align: center;
+    background: white !important;
+    position: relative;
+    backdrop-filter: none !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.template-option:hover {
+    border-color: #cbd5e1 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+.template-option.active {
+    border-width: 3px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+    position: relative !important;
+}
+
+/* 添加"已选中"标记 */
+.template-option.active::after {
+    content: '✓ 已选中';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #10b981;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
+}
+
+.template-option.template-professional.active {
+    border-color: #667eea !important;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%) !important;
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3) !important;
+}
+
+.template-option.template-professional.active::after {
+    background: #667eea;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+.template-option.template-modern.active {
+    border-color: #06b6d4 !important;
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(8, 145, 178, 0.1) 100%) !important;
+    box-shadow: 0 4px 16px rgba(6, 182, 212, 0.3) !important;
+}
+
+.template-option.template-modern.active::after {
+    background: #06b6d4;
+    box-shadow: 0 2px 8px rgba(6, 182, 212, 0.4);
+}
+
+.template-option.template-creative.active {
+    border-color: #f97316 !important;
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(234, 88, 12, 0.1) 100%) !important;
+    box-shadow: 0 4px 16px rgba(249, 115, 22, 0.3) !important;
+}
+
+.template-option.template-creative.active::after {
+    background: #f97316;
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.4);
+}
+
+.template-preview {
+    width: 100%;
+    height: 120px;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 2rem !important;
+    color: white !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.template-professional .template-preview {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+.template-modern .template-preview {
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%) !important;
+}
+
+.template-creative .template-preview {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%) !important;
+}
+
+.template-name {
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+    color: #1e293b !important;
+    margin-bottom: 0.5rem !important;
+}
+
+.template-description {
+    font-size: 0.875rem !important;
+    color: #64748b !important;
+    line-height: 1.5 !important;
+}
+
+/* ============================================
+   响应式设计
+   ============================================ */
+
+@media (max-width: 768px) {
+    .template-selector {
+        flex-direction: column;
+    }
+    
+    .template-option {
+        min-width: 100%;
+    }
+    
+    .template-preview {
+        height: 100px;
+        font-size: 1.5rem;
+    }
+}
+
+/* ============================================
+   打印样式
+   ============================================ */
+
+@media print {
+    .template-selector {
+        display: none !important;
+    }
+}

@@ -1,0 +1,856 @@
+{% extends "base.html" %}
+
+{% block title %}{{ resume.title }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 900px;">
+    <!-- 固定操作栏 -->
+    <div class="sticky-top bg-white shadow-sm py-3 mb-4 rounded-3" style="z-index: 100;">
+        <div class="d-flex justify-content-between align-items-center">
+            <a href="{{ url_for('resumes.list') }}" class="btn btn-sm btn-outline-primary">
+                <i class="bi bi-arrow-left me-1"></i>返回列表
+            </a>
+            <div class="btn-group btn-group-sm" role="group" aria-label="简历操作">
+                <button class="btn btn-outline-secondary" onclick="window.print()" title="打印简历" aria-label="打印简历">
+                    <i class="bi bi-printer"></i>
+                </button>
+                <a href="{{ url_for('resumes.export_pdf', id=resume.id) }}" class="btn btn-outline-secondary" title="导出PDF（推荐）" aria-label="导出PDF">
+                    <i class="bi bi-file-pdf"></i>
+                </a>
+                <a href="{{ url_for('resumes.export_doc', id=resume.id) }}" class="btn btn-outline-secondary" title="导出DOCX" aria-label="导出DOCX">
+                    <i class="bi bi-file-word"></i>
+                </a>
+                <a href="{{ url_for('resumes.edit', id=resume.id) }}" class="btn btn-outline-secondary" title="编辑简历" aria-label="编辑简历">
+                    <i class="bi bi-pencil"></i>
+                </a>
+                {% if resume.is_public %}
+                <button class="btn btn-outline-secondary" onclick="generateShareLink({{ resume.id }})" title="分享简历" aria-label="分享简历">
+                    <i class="bi bi-share"></i>
+                </button>
+                {% endif %}
+                <button class="btn btn-outline-danger" onclick="deleteResume({{ resume.id }})" title="删除简历" aria-label="删除简历">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 简历内容 -->
+    <article class="resume-content-modern fade-in-up">
+        <!-- 简化的头部 -->
+        <header class="resume-header-modern mb-5">
+            <div class="d-flex justify-content-between align-items-start gap-4">
+                <div class="flex-grow-1">
+                    <h1 class="display-5 fw-bold mb-3 text-gradient">{{ resume.title }}</h1>
+                    <div class="resume-meta d-flex flex-wrap gap-3 text-muted">
+                        <span class="d-flex align-items-center gap-1">
+                            <i class="bi bi-clock-history"></i>
+                            更新于 {{ resume.updated_at.strftime('%Y年%m月%d日') }}
+                        </span>
+                        <span class="d-flex align-items-center gap-1">
+                            <i class="bi bi-person-circle"></i>
+                            {{ resume.user.username }}
+                        </span>
+                        <span>
+                            {% if resume.is_public %}
+                            <span class="badge bg-success-subtle text-success border border-success">
+                                <i class="bi bi-globe"></i> 公开
+                            </span>
+                            {% else %}
+                            <span class="badge bg-secondary-subtle text-secondary border border-secondary">
+                                <i class="bi bi-lock"></i> 私有
+                            </span>
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+                {% if resume.photo_path %}
+                <div class="resume-photo-modern flex-shrink-0">
+                    <img src="{{ url_for('static', filename=resume.photo_path) }}" 
+                         alt="职业照" 
+                         class="rounded-3 shadow-sm"
+                         style="width: 120px; height: 160px; object-fit: cover;">
+                </div>
+                {% endif %}
+            </div>
+        </header>
+
+        <!-- 简历正文 -->
+        <div class="resume-body-modern">
+            {% if resume.structured_data %}
+                <!-- 解析结构化数据并渲染 -->
+                {% set structured = resume.structured_data|from_json %}
+                
+                {% for module in structured.modules %}
+                    <section class="resume-section mb-5">
+                        <h2 class="section-title-modern">{{ module.title }}</h2>
+                        {% if module.type == 'training_moments' and module.photos %}
+                            <!-- 培训精彩瞬间：2列网格布局 -->
+                            <div class="training-moments-grid-modern">
+                                {% for photo in module.photos %}
+                                <div class="training-photo-item-modern">
+                                    <img src="{{ photo.url }}" alt="{{ photo.description or '培训照片' }}" class="training-photo-img-modern">
+                                    {% if photo.description %}
+                                    <p class="training-photo-desc-modern">{{ photo.description }}</p>
+                                    {% endif %}
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <!-- 普通内容 -->
+                            <div class="module-content">{{ module.content|safe }}</div>
+                        {% endif %}
+                        
+                        <!-- 在第一个模块后插入证书 -->
+                        {% if loop.first and resume.certificates %}
+                        <section class="certificates-section-modern mt-5">
+                            <h2 class="section-title-modern">
+                                <i class="bi bi-award"></i>
+                                证书与资质
+                            </h2>
+                            <div class="certificates-grid-modern">
+                                {% set cert_list = resume.certificates|from_json %}
+                                {% for cert in cert_list %}
+                                <div class="certificate-item-modern">
+                                    {% if cert.endswith('.pdf') %}
+                                    <a href="{{ url_for('static', filename=cert) }}" target="_blank" class="certificate-link-modern">
+                                        <div class="certificate-icon-modern pdf-icon-modern">
+                                            <i class="bi bi-file-earmark-pdf"></i>
+                                        </div>
+                                        <div class="certificate-info-modern">
+                                            <div class="certificate-name-modern">{{ cert.split('/')[-1] }}</div>
+                                            <div class="certificate-type-modern">PDF 文件</div>
+                                        </div>
+                                        <i class="bi bi-box-arrow-up-right certificate-arrow-modern"></i>
+                                    </a>
+                                    {% else %}
+                                    <a href="{{ url_for('static', filename=cert) }}" target="_blank" class="certificate-image-link-modern">
+                                        <img src="{{ url_for('static', filename=cert) }}" 
+                                             alt="证书" 
+                                             class="certificate-image-modern">
+                                        <div class="certificate-overlay-modern">
+                                            <i class="bi bi-zoom-in"></i>
+                                            <span>查看大图</span>
+                                        </div>
+                                    </a>
+                                    {% endif %}
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </section>
+                        {% endif %}
+                    </section>
+                {% endfor %}
+            {% else %}
+                <!-- 降级：使用content字段 -->
+                <div class="module-content">{{ resume.content|safe }}</div>
+                
+                <!-- 证书展示（降级模式） -->
+                {% if resume.certificates %}
+                <section class="certificates-section-modern mt-5">
+                    <h2 class="section-title-modern">
+                        <i class="bi bi-award"></i>
+                        证书与资质
+                    </h2>
+                    <div class="certificates-grid-modern">
+                        {% set cert_list = resume.certificates|from_json %}
+                        {% for cert in cert_list %}
+                        <div class="certificate-item-modern">
+                            {% if cert.endswith('.pdf') %}
+                            <a href="{{ url_for('static', filename=cert) }}" target="_blank" class="certificate-link-modern">
+                                <div class="certificate-icon-modern pdf-icon-modern">
+                                    <i class="bi bi-file-earmark-pdf"></i>
+                                </div>
+                                <div class="certificate-info-modern">
+                                    <div class="certificate-name-modern">{{ cert.split('/')[-1] }}</div>
+                                    <div class="certificate-type-modern">PDF 文件</div>
+                                </div>
+                                <i class="bi bi-box-arrow-up-right certificate-arrow-modern"></i>
+                            </a>
+                            {% else %}
+                            <a href="{{ url_for('static', filename=cert) }}" target="_blank" class="certificate-image-link-modern">
+                                <img src="{{ url_for('static', filename=cert) }}" 
+                                     alt="证书" 
+                                     class="certificate-image-modern">
+                                <div class="certificate-overlay-modern">
+                                    <i class="bi bi-zoom-in"></i>
+                                    <span>查看大图</span>
+                                </div>
+                            </a>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </section>
+                {% endif %}
+            {% endif %}
+        </div>
+
+        <!-- 页脚元数据 -->
+        <footer class="resume-footer-modern mt-5 pt-4 border-top">
+            <div class="row g-3 text-muted small">
+                <div class="col-md-6">
+                    <p class="mb-1">
+                        <i class="bi bi-calendar-plus me-1"></i>
+                        创建时间: {{ resume.created_at.strftime('%Y年%m月%d日 %H:%M') }}
+                    </p>
+                    <p class="mb-0">
+                        <i class="bi bi-calendar-check me-1"></i>
+                        最后更新: {{ resume.updated_at.strftime('%Y年%m月%d日 %H:%M') }}
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-1">
+                        <i class="bi bi-hash me-1"></i>
+                        简历ID: {{ resume.id }}
+                    </p>
+                    <p class="mb-0">
+                        <i class="bi bi-person-badge me-1"></i>
+                        创建者: {{ resume.user.username }}
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </article>
+</div>
+
+<!-- 现代极简样式 -->
+<style>
+/* ==================== 固定操作栏 ==================== */
+.sticky-top {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.95) !important;
+    transition: box-shadow 0.2s ease;
+}
+
+.sticky-top:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* ==================== 简历内容容器 ==================== */
+.resume-content-modern {
+    background: white;
+    border-radius: var(--border-radius-lg);
+    padding: 3rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    margin-bottom: 3rem;
+}
+
+/* ==================== 简历头部 ==================== */
+.resume-header-modern {
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.resume-header-modern h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.resume-meta {
+    font-size: 0.9rem;
+}
+
+.resume-meta i {
+    opacity: 0.7;
+}
+
+/* ==================== 简历正文 ==================== */
+.resume-body-modern {
+    width: 100%;
+    margin: 0 auto;
+    line-height: 1.8;
+    color: #1e293b;
+}
+
+.resume-section {
+    scroll-margin-top: 100px; /* 为固定操作栏留出空间 */
+}
+
+.section-title-modern {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--primary-color);
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.module-content {
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.module-content h1,
+.module-content h2,
+.module-content h3,
+.module-content h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #1e293b;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.module-content h1 { font-size: 1.75rem; }
+.module-content h2 { font-size: 1.5rem; }
+.module-content h3 { font-size: 1.25rem; }
+.module-content h4 { font-size: 1.1rem; }
+
+.module-content p {
+    margin-bottom: 1rem;
+}
+
+.module-content ul,
+.module-content ol {
+    margin-bottom: 1rem;
+    padding-left: 2rem;
+}
+
+.module-content li {
+    margin-bottom: 0.5rem;
+}
+
+.module-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.module-content a:hover {
+    border-bottom-color: var(--primary-color);
+}
+
+/* ==================== 证书展示 ==================== */
+.certificates-section-modern {
+    margin-top: 3rem;
+}
+
+.certificates-grid-modern {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.certificate-item-modern {
+    background: white;
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    transition: all var(--transition-base);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.certificate-item-modern:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+    border-color: rgba(79, 70, 229, 0.2);
+}
+
+.certificate-link-modern {
+    display: flex;
+    align-items: center;
+    padding: 1.25rem;
+    text-decoration: none;
+    color: inherit;
+    gap: 1rem;
+}
+
+.certificate-icon-modern {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.pdf-icon-modern {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+}
+
+.certificate-info-modern {
+    flex: 1;
+    min-width: 0;
+}
+
+.certificate-name-modern {
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.certificate-type-modern {
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+.certificate-arrow-modern {
+    color: #94a3b8;
+    font-size: 1.25rem;
+    transition: transform var(--transition-fast);
+}
+
+.certificate-link-modern:hover .certificate-arrow-modern {
+    transform: translateX(4px);
+}
+
+.certificate-image-link-modern {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--border-radius-md);
+}
+
+.certificate-image-modern {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform var(--transition-base);
+}
+
+.certificate-overlay-modern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(79, 70, 229, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: white;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.certificate-image-link-modern:hover .certificate-image-modern {
+    transform: scale(1.05);
+}
+
+.certificate-image-link-modern:hover .certificate-overlay-modern {
+    opacity: 1;
+}
+
+.certificate-overlay-modern i {
+    font-size: 2rem;
+}
+
+/* ==================== 培训精彩瞬间 ==================== */
+.training-moments-grid-modern {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.training-photo-item-modern {
+    background: white;
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all var(--transition-base);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.training-photo-item-modern:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    transform: translateY(-4px);
+}
+
+.training-photo-img-modern {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    transition: transform var(--transition-base);
+}
+
+.training-photo-item-modern:hover .training-photo-img-modern {
+    transform: scale(1.05);
+}
+
+.training-photo-desc-modern {
+    padding: 1rem;
+    margin: 0;
+    font-size: 0.9rem;
+    color: #64748b;
+    text-align: center;
+    background: #f8fafc;
+}
+
+/* ==================== 页脚元数据 ==================== */
+.resume-footer-modern {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.resume-footer-modern i {
+    opacity: 0.7;
+}
+
+/* ==================== 打印样式 ==================== */
+@media print {
+    /* 隐藏不需要的元素 */
+    .sticky-top,
+    .btn,
+    .btn-group,
+    .certificate-overlay-modern,
+    .training-photo-overlay,
+    .resume-footer-modern {
+        display: none !important;
+    }
+    
+    /* 最高优先级：重置所有元素 */
+    html * {
+        box-sizing: border-box !important;
+        max-width: none !important;
+    }
+    
+    /* 页面和容器 */
+    html {
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    
+    body {
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+        overflow: visible !important;
+    }
+    
+    .container {
+        max-width: none !important;
+        width: 100% !important;
+        padding: 10mm !important;
+        margin: 0 !important;
+    }
+    
+    /* 简历内容 - 最关键！*/
+    article.resume-content-modern,
+    .resume-content-modern {
+        width: 100% !important;
+        max-width: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        background: white !important;
+        overflow: visible !important;
+    }
+    
+    /* 头部 */
+    header.resume-header-modern,
+    .resume-header-modern {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        page-break-after: avoid;
+        padding-bottom: 10px !important;
+        border-bottom: 1px solid #ccc !important;
+        margin-bottom: 15px !important;
+        overflow: visible !important;
+    }
+    
+    .resume-header-modern .d-flex,
+    .resume-header-modern > div {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+    }
+    
+    .resume-header-modern .flex-grow-1,
+    .resume-header-modern > div > div {
+        width: 100% !important;
+        max-width: none !important;
+        padding-right: 100px !important;
+    }
+    
+    .resume-header-modern h1 {
+        background: none !important;
+        -webkit-background-clip: unset !important;
+        -webkit-text-fill-color: unset !important;
+        color: #000 !important;
+        font-size: 20pt !important;
+        margin-bottom: 8px !important;
+        width: 100% !important;
+        max-width: none !important;
+    }
+    
+    .resume-photo-modern {
+        float: right !important;
+        margin-left: 10px !important;
+    }
+    
+    .resume-photo-modern img {
+        width: 70px !important;
+        height: 90px !important;
+    }
+    
+    /* 正文 - 最关键的修复！*/
+    div.resume-body-modern,
+    .resume-body-modern {
+        max-width: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+    
+    section.resume-section,
+    .resume-section {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin-bottom: 15px !important;
+        page-break-inside: avoid;
+        overflow: visible !important;
+    }
+    
+    h2.section-title-modern,
+    .section-title-modern {
+        font-size: 14pt !important;
+        page-break-after: avoid;
+        width: 100% !important;
+        max-width: none !important;
+    }
+    
+    div.module-content,
+    .module-content {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        font-size: 10pt !important;
+        overflow: visible !important;
+        white-space: pre-wrap !important;
+        word-wrap: break-word !important;
+    }
+    
+    /* 网格 */
+    div.certificates-grid-modern,
+    div.training-moments-grid-modern,
+    .certificates-grid-modern,
+    .training-moments-grid-modern {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        overflow: visible !important;
+    }
+    
+    .certificate-item-modern,
+    .training-photo-item-modern {
+        display: inline-block !important;
+        width: 48% !important;
+        max-width: 48% !important;
+        margin: 0 1% 8px 0 !important;
+        vertical-align: top !important;
+        page-break-inside: avoid;
+    }
+    
+    .certificate-image-modern,
+    .training-photo-img-modern {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 100px !important;
+    }
+    
+    /* 页面设置 */
+    @page {
+        margin: 10mm;
+        size: A4 portrait;
+    }
+}
+
+/* ==================== 响应式设计 ==================== */
+@media (max-width: 768px) {
+    .resume-content-modern {
+        padding: 1.5rem;
+        border-radius: var(--border-radius-md);
+    }
+    
+    .resume-header-modern {
+        flex-direction: column;
+    }
+    
+    .resume-header-modern h1 {
+        font-size: 2rem;
+    }
+    
+    .resume-photo-modern {
+        margin-top: 1rem;
+    }
+    
+    .resume-photo-modern img {
+        width: 100px;
+        height: 130px;
+    }
+    
+    .resume-body-modern {
+        max-width: 100%;
+    }
+    
+    /* 移动端改为单列 */
+    .certificates-grid-modern,
+    .training-moments-grid-modern {
+        grid-template-columns: 1fr;
+    }
+    
+    .training-photo-img-modern {
+        height: 250px;
+    }
+    
+    .sticky-top .btn-group {
+        flex-wrap: wrap;
+    }
+    
+    .sticky-top .btn-group .btn {
+        font-size: 0.875rem;
+        padding: 0.375rem 0.75rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .resume-content-modern {
+        padding: 1rem;
+    }
+    
+    .resume-header-modern h1 {
+        font-size: 1.5rem;
+    }
+    
+    .section-title-modern {
+        font-size: 1.25rem;
+    }
+    
+    .sticky-top {
+        padding: 0.75rem 0 !important;
+    }
+    
+    .sticky-top .d-flex {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .sticky-top .btn-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+/* ==================== 动画 ==================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+</style>
+
+{% block scripts %}
+<script>
+// PDF导出函数 - 使用打印功能（最可靠）
+function exportToPDF() {
+    // 由于html2pdf库存在兼容性问题，直接使用浏览器打印功能
+    // 用户可以在打印对话框中选择"另存为PDF"
+    if (typeof toast !== 'undefined') {
+        toast.info('请在打印对话框中选择"另存为PDF"', 3000);
+    }
+    
+    // 延迟一下再打开打印对话框，让toast显示出来
+    setTimeout(() => {
+        window.print();
+    }, 500);
+}
+
+function deleteResume(id) {
+    if (typeof confirmDialog !== 'undefined') {
+        confirmDialog(
+            '确定要删除这份简历吗？此操作不可恢复。',
+            () => {
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = `/resumes/${id}/delete`;
+                document.body.appendChild(form);
+                form.submit();
+            }
+        );
+    } else {
+        const confirmed = confirm('确定要删除这份简历吗？此操作不可恢复。');
+        if (confirmed) {
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = `/resumes/${id}/delete`;
+            document.body.appendChild(form);
+            form.submit();
+        }
+    }
+}
+
+function generateShareLink(id) {
+    fetch(`/resumes/${id}/generate-share`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const shareUrl = data.share_url;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(shareUrl).then(() => {
+                        if (typeof toast !== 'undefined') {
+                            toast.success('分享链接已复制到剪贴板！');
+                        } else {
+                            alert('✅ 分享链接已生成并复制到剪贴板！\n\n' + shareUrl);
+                        }
+                    }).catch(() => {
+                        prompt('分享链接已生成（按Ctrl+C复制）:', shareUrl);
+                    });
+                } else {
+                    prompt('分享链接已生成（按Ctrl+C复制）:', shareUrl);
+                }
+            } else {
+                if (typeof toast !== 'undefined') {
+                    toast.error('生成分享链接失败：' + data.message);
+                } else {
+                    alert('❌ 生成分享链接失败：' + data.message);
+                }
+            }
+        })
+        .catch(error => {
+            if (typeof toast !== 'undefined') {
+                toast.error('生成分享链接失败，请稍后重试');
+            } else {
+                alert('❌ 生成分享链接失败，请稍后重试');
+            }
+        });
+}
+</script>
+{% endblock %}
+
+</div>
+{% endblock %}

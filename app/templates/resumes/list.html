@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+
+{% block title %}简历列表{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <!-- 页面标题 -->
+    <div class="d-flex justify-content-between align-items-center mb-4 fade-in-up">
+        <div>
+            <h1 class="hero-title" style="font-size: 2.5rem; margin-bottom: 0.5rem;">简历列表</h1>
+            <p style="color: var(--text-secondary); font-size: 1.125rem;">管理您的所有简历</p>
+        </div>
+        <a href="{{ url_for('resumes.create') }}" class="btn btn-modern btn-primary-modern">
+            <i class="bi bi-plus-circle me-2"></i>创建新简历
+        </a>
+    </div>
+
+    <!-- 搜索和筛选 -->
+    <div class="search-modern fade-in-up" style="animation-delay: 0.1s">
+        <form method="GET" action="{{ url_for('resumes.list') }}">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label" style="color: var(--text-secondary); font-weight: 600; margin-bottom: 0.5rem;">
+                        <i class="bi bi-search me-2"></i>搜索简历
+                    </label>
+                    <input type="text" name="search" class="form-control form-control-modern" 
+                           placeholder="搜索标题或内容..." value="{{ search }}">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label" style="color: var(--text-secondary); font-weight: 600; margin-bottom: 0.5rem;">
+                        <i class="bi bi-filter me-2"></i>状态筛选
+                    </label>
+                    <select name="is_public" class="form-control form-control-modern">
+                        <option value="">所有状态</option>
+                        <option value="1" {% if is_public == '1' %}selected{% endif %}>公开</option>
+                        <option value="0" {% if is_public == '0' %}selected{% endif %}>私有</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-modern btn-primary-modern me-2">
+                        <i class="bi bi-search me-2"></i>搜索
+                    </button>
+                    <a href="{{ url_for('resumes.list') }}" class="btn btn-modern btn-outline-modern">
+                        <i class="bi bi-arrow-clockwise me-2"></i>重置
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- 简历列表 -->
+    {% if resumes %}
+    <div class="table-modern fade-in-up" style="animation-delay: 0.2s">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th style="width: 40%;">
+                        <i class="bi bi-file-text me-2"></i>简历信息
+                    </th>
+                    <th style="width: 15%;">
+                        <i class="bi bi-calendar me-2"></i>创建时间
+                    </th>
+                    <th style="width: 10%;">
+                        <i class="bi bi-eye me-2"></i>状态
+                    </th>
+                    <th style="width: 35%;">
+                        <i class="bi bi-gear me-2"></i>操作
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for resume in resumes %}
+                <tr data-id="{{ resume.id }}">
+                    <td>
+                        <div>
+                            <strong style="color: var(--text-primary); font-size: 1.125rem;">
+                                {{ resume.title }}
+                            </strong>
+                            <br>
+                            <small style="color: var(--text-muted);">
+                                {{ resume.content[:100]|striptags }}...
+                            </small>
+                        </div>
+                    </td>
+                    <td style="color: var(--text-secondary);">
+                        {{ resume.created_at.strftime('%Y-%m-%d') }}
+                    </td>
+                    <td>
+                        {% if resume.is_public %}
+                        <span class="badge-modern badge-success-modern">
+                            <i class="bi bi-globe"></i> 公开
+                        </span>
+                        {% else %}
+                        <span class="badge-modern badge-secondary-modern">
+                            <i class="bi bi-lock"></i> 私有
+                        </span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="d-flex gap-1 justify-content-start align-items-center" style="min-width: 280px;">
+                            <a href="{{ url_for('resumes.detail', id=resume.id) }}" 
+                               class="btn btn-sm btn-outline-secondary" 
+                               title="查看" 
+                               style="width: 36px; height: 36px; padding: 0; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a href="{{ url_for('resumes.edit', id=resume.id) }}" 
+                               class="btn btn-sm btn-primary" 
+                               title="编辑"
+                               style="width: 36px; height: 36px; padding: 0; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a href="{{ url_for('resumes.export_pdf', id=resume.id) }}" 
+                               class="btn btn-sm btn-outline-secondary" 
+                               title="导出PDF"
+                               style="width: 36px; height: 36px; padding: 0; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-file-pdf"></i>
+                            </a>
+                            <a href="{{ url_for('resumes.export_doc', id=resume.id) }}" 
+                               class="btn btn-sm btn-outline-secondary" 
+                               title="导出DOCX"
+                               style="width: 36px; height: 36px; padding: 0; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-file-word"></i>
+                            </a>
+                            {% if resume.is_public %}
+                            <button class="btn btn-sm btn-outline-secondary" 
+                                    onclick="generateShareLink({{ resume.id }})" 
+                                    title="分享"
+                                    style="width: 36px; height: 36px; padding: 0; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-share"></i>
+                            </button>
+                            {% else %}
+                            <button class="btn btn-sm btn-outline-secondary" 
+                                    disabled 
+                                    title="私有简历"
+                                    style="width: 36px; height: 36px; padding: 0; display: flex; align-items: center; justify-content: center; opacity: 0.3;">
+                                <i class="bi bi-lock"></i>
+                            </button>
+                            {% endif %}
+                            <button class="btn btn-sm btn-danger" 
+                                    onclick="deleteResume({{ resume.id }})" 
+                                    title="删除"
+                                    style="width: 36px; height: 36px; padding: 0; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 分页 -->
+    {% if pagination and pagination.pages > 1 %}
+    <nav aria-label="Page navigation" class="mt-4 fade-in-up" style="animation-delay: 0.3s">
+        <ul class="pagination justify-content-center">
+            {% if pagination.has_prev %}
+            <li class="page-item">
+                <a class="btn btn-modern btn-outline-modern me-2" 
+                   href="{{ url_for('resumes.list', page=pagination.prev_num, search=search, is_public=is_public) }}">
+                    <i class="bi bi-chevron-left"></i> 上一页
+                </a>
+            </li>
+            {% endif %}
+            
+            {% for page_num in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                {% if page_num %}
+                    {% if page_num == pagination.page %}
+                    <li class="page-item">
+                        <span class="btn btn-modern btn-primary-modern me-2">{{ page_num }}</span>
+                    </li>
+                    {% else %}
+                    <li class="page-item">
+                        <a class="btn btn-modern btn-outline-modern me-2" 
+                           href="{{ url_for('resumes.list', page=page_num, search=search, is_public=is_public) }}">
+                            {{ page_num }}
+                        </a>
+                    </li>
+                    {% endif %}
+                {% else %}
+                    <li class="page-item">
+                        <span class="btn btn-modern btn-outline-modern me-2" style="opacity: 0.5;">...</span>
+                    </li>
+                {% endif %}
+            {% endfor %}
+            
+            {% if pagination.has_next %}
+            <li class="page-item">
+                <a class="btn btn-modern btn-outline-modern" 
+                   href="{{ url_for('resumes.list', page=pagination.next_num, search=search, is_public=is_public) }}">
+                    下一页 <i class="bi bi-chevron-right"></i>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+
+    {% else %}
+    <!-- 空状态 -->
+    <div class="bento-card text-center fade-in-up" style="animation-delay: 0.2s; padding: 4rem 2rem;">
+        <div class="icon-container mx-auto" style="width: 120px; height: 120px; font-size: 4rem; opacity: 0.5;">
+            <i class="bi bi-inbox"></i>
+        </div>
+        <h3 style="color: var(--text-primary); font-weight: 700; margin-top: 2rem; margin-bottom: 1rem;">
+            暂无简历
+        </h3>
+        <p style="color: var(--text-secondary); font-size: 1.125rem; margin-bottom: 2rem;">
+            还没有创建任何简历，点击下方按钮开始创建吧！
+        </p>
+        <a href="{{ url_for('resumes.create') }}" class="btn btn-modern btn-primary-modern btn-lg">
+            <i class="bi bi-plus-circle me-2"></i>创建第一份简历
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function deleteResume(id) {
+    confirmDialog(
+        '确定要删除这份简历吗？此操作不可恢复。',
+        () => {
+            loading.show('正在删除...');
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = `/resumes/${id}/delete`;
+            document.body.appendChild(form);
+            form.submit();
+        }
+    );
+}
+
+function generateShareLink(id) {
+    fetch(`/resumes/${id}/generate-share`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const shareUrl = data.share_url;
+                
+                // 复制到剪贴板
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(shareUrl).then(() => {
+                        // 使用原生alert确保用户能看到
+                        alert('✅ 分享链接已生成并复制到剪贴板！\n\n' + shareUrl + '\n\n您可以直接粘贴分享给他人。');
+                    }).catch(() => {
+                        prompt('分享链接已生成（按Ctrl+C复制）:', shareUrl);
+                    });
+                } else {
+                    prompt('分享链接已生成（按Ctrl+C复制）:', shareUrl);
+                }
+            } else {
+                alert('❌ 生成分享链接失败：' + data.message);
+            }
+        })
+        .catch(error => {
+            alert('❌ 生成分享链接失败，请稍后重试\n\n错误: ' + error.message);
+        });
+}
+
+
+</script>
+{% endblock %}

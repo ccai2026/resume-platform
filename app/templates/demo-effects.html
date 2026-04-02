@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}视觉特效演示{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold holographic mb-3">视觉特效演示</h1>
+        <p class="lead text-light-secondary">体验现代化的交互动画和视觉效果</p>
+    </div>
+
+    <!-- 效果演示网格 -->
+    <div class="row g-4">
+        <!-- 3D 卡片效果 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card text-center">
+                <div class="icon-container mx-auto mb-3 icon-bounce">
+                    <i class="bi bi-box"></i>
+                </div>
+                <h5 class="mb-2">3D 卡片效果</h5>
+                <p class="text-light-secondary small">鼠标悬停查看 3D 倾斜效果</p>
+            </div>
+        </div>
+
+        <!-- 动态阴影 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card text-center">
+                <div class="icon-container mx-auto mb-3 icon-rotate">
+                    <i class="bi bi-sun"></i>
+                </div>
+                <h5 class="mb-2">动态阴影</h5>
+                <p class="text-light-secondary small">移动鼠标查看阴影跟随</p>
+            </div>
+        </div>
+
+        <!-- 发光边框 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card text-center glow-border">
+                <div class="icon-container mx-auto mb-3 icon-pulse">
+                    <i class="bi bi-stars"></i>
+                </div>
+                <h5 class="mb-2">发光边框</h5>
+                <p class="text-light-secondary small">悬停查看渐变发光效果</p>
+            </div>
+        </div>
+
+        <!-- 霓虹文字 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card text-center">
+                <h3 class="neon-text mb-3">NEON</h3>
+                <h5 class="mb-2">霓虹发光文字</h5>
+                <p class="text-light-secondary small">闪烁的霓虹灯效果</p>
+            </div>
+        </div>
+
+        <!-- 全息文字 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card text-center">
+                <h3 class="holographic mb-3">HOLOGRAM</h3>
+                <h5 class="mb-2">全息效果</h5>
+                <p class="text-light-secondary small">彩虹渐变流动效果</p>
+            </div>
+        </div>
+
+        <!-- 能量波纹 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card text-center">
+                <div class="icon-container mx-auto mb-3 energy-ripple">
+                    <i class="bi bi-lightning-charge"></i>
+                </div>
+                <h5 class="mb-2">能量波纹</h5>
+                <p class="text-light-secondary small">持续扩散的能量环</p>
+            </div>
+        </div>
+
+        <!-- 数据流 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card text-center data-stream">
+                <div class="icon-container mx-auto mb-3">
+                    <i class="bi bi-database"></i>
+                </div>
+                <h5 class="mb-2">数据流效果</h5>
+                <p class="text-light-secondary small">流动的数据光束</p>
+            </div>
+        </div>
+
+        <!-- 彩虹边框 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card text-center rainbow-border">
+                <div class="icon-container mx-auto mb-3">
+                    <i class="bi bi-rainbow"></i>
+                </div>
+                <h5 class="mb-2">彩虹边框</h5>
+                <p class="text-light-secondary small">流动的彩虹光环</p>
+            </div>
+        </div>
+
+        <!-- 卡片堆叠 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card text-center card-stack">
+                <div class="icon-container mx-auto mb-3">
+                    <i class="bi bi-layers"></i>
+                </div>
+                <h5 class="mb-2">卡片堆叠</h5>
+                <p class="text-light-secondary small">多层卡片叠加效果</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 按钮效果演示 -->
+    <div class="text-center mt-5">
+        <h3 class="mb-4 gradient-text">按钮交互效果</h3>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <button class="btn btn-gradient liquid-button" onclick="toast.success('液态按钮效果！')">
+                <i class="bi bi-droplet me-2"></i>液态按钮
+            </button>
+            <button class="btn btn-gradient pulse-ring" onclick="toast.info('脉冲光环效果！')">
+                <i class="bi bi-circle me-2"></i>脉冲光环
+            </button>
+            <button class="btn btn-gradient glow-border" onclick="toast.warning('发光边框效果！')">
+                <i class="bi bi-brightness-high me-2"></i>发光边框
+            </button>
+            <button class="btn btn-gradient" onclick="celebrateSuccess(event.clientX, event.clientY)">
+                <i class="bi bi-balloon me-2"></i>五彩纸屑
+            </button>
+        </div>
+    </div>
+
+    <!-- 文字效果演示 -->
+    <div class="text-center mt-5">
+        <h3 class="mb-4 gradient-text-animated">渐变流动文字</h3>
+        <p class="text-light-secondary">背景渐变持续流动的文字效果</p>
+    </div>
+
+    <!-- 加载状态演示 -->
+    <div class="text-center mt-5">
+        <h3 class="mb-4 gradient-text">加载状态</h3>
+        <div class="d-flex gap-4 justify-content-center align-items-center flex-wrap">
+            <div class="loading-spinner"></div>
+            <div class="loading-spinner-enhanced"></div>
+            <div class="progress-bar" style="width: 200px;">
+                <div class="progress-bar-indeterminate"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 返回按钮 -->
+    <div class="text-center mt-5">
+        <a href="{{ url_for('index') }}" class="btn btn-outline-light">
+            <i class="bi bi-arrow-left me-2"></i>返回首页
+        </a>
+    </div>
+</div>
+
+<!-- 滚动指示器 -->
+<div class="scroll-indicator"></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// 页面加载完成后显示欢迎消息
+window.addEventListener('load', function() {
+    setTimeout(() => {
+        toast.info('👋 欢迎来到视觉特效演示页面！移动鼠标体验各种效果', 5000);
+    }, 500);
+});
+</script>
+{% endblock %}
